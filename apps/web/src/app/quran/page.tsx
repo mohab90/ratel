@@ -172,7 +172,7 @@ export default function QuranPage() {
         <button className="secondary-button" onClick={() => void savePosition()}>حفظ الموضع</button>
         <button className="primary-button" onClick={startRecitation}>سَمِّع المختار</button>
       </div>
-      <p className="source-note">النص العثماني من مشروع Quran JSON / Tanzil المفتوح المصدر؛ الصوت آيةً بآية من EveryAyah. لا يولد التطبيق النص أو يعدّله.</p>
+      <p className="source-note">النص العثماني من Quran JSON / Tanzil، وبيانات صفحات المصحف من AlQuran Cloud، والصوت آيةً بآية من EveryAyah. لا يولد التطبيق النص أو يعدّله.</p>
     </AppShell>;
   }
 
