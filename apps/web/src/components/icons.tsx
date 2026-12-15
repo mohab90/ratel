@@ -3,9 +3,9 @@ type IconProps = { name: 'home' | 'teacher' | 'quran' | 'group' | 'profile' | 'm
 export function Icon({ name, size = 22 }: IconProps) {
   const paths: Record<IconProps['name'], React.ReactNode> = {
     home: <><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></>,
-    teacher: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" /></>,
+    teacher: <><path d="M4 4.5 12 2l8 2.5v9c0 4-3.5 6.6-8 8.5-4.5-1.9-8-4.5-8-8.5z" /><path d="m8 9 4 2.2L16 9M8 13l4 2.2 4-2.2" /></>,
     quran: <><path d="M3 5c3-1 6-.5 9 2v14c-3-2.5-6-3-9-2zM21 5c-3-1-6-.5-9 2v14c3-2.5 6-3 9-2z" /></>,
-    group: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+    group: <><circle cx="12" cy="12" r="10" /><circle cx="8.5" cy="10" r="2" /><circle cx="15.5" cy="10" r="2" /><path d="M4.8 17c1-2.2 2.4-3.2 3.7-3.2M19.2 17c-1-2.2-2.4-3.2-3.7-3.2M10 18h4" /></>,
     profile: <><circle cx="12" cy="7" r="4" /><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7" /></>,
     message: <><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.2 9.2 0 0 1-4-.9L3 21l1.8-4.6A8.5 8.5 0 1 1 21 11.5z" /></>,
     bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></>,

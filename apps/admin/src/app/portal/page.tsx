@@ -3,7 +3,9 @@ import Link from 'next/link';
 export default function PortalPage() {
   return (
     <main className="portal-page">
-      <div className="portal-logo">رِتل</div>
+      <img className="portal-logo-image" src="/retel-logo.jpg" alt="شعار رِتل" />
+      <div className="portal-logo">رِتــل</div>
+      <div className="portal-verse">رَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
       <h1>مرحبًا بك في بوابة رِتل</h1>
       <p>اختر مساحة العمل المناسبة لحسابك.</p>
       <div className="portal-cards">

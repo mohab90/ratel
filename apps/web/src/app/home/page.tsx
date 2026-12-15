@@ -40,7 +40,7 @@ export default function HomePage() {
     </div>
     {error && <div className="alert error">{error}</div>}
     <section className="journey-grid">
-      <article className="hero-card"><span className="hero-kicker">✦ رحلة النور تبدأ بخطوة</span><h2>حان وقت تسميعك</h2><p>سجّل تلاوتك من متصفحك، وأرسلها لمقرئ معتمد ليصححها بالصوت والكلمة.</p><Link className="light-button" href="/record">ابدأ التسميع <Icon name="arrow" /></Link></article>
+      <article className="hero-card"><span className="hero-kicker">✦ رحلة النور تبدأ بخطوة</span><h2>حان وقت تسميعك</h2><p>سجّل تلاوتك من متصفحك، وأرسلها لمقرئ معتمد ليصححها بالصوت والكلمة.</p><Link className="light-button" href="/record">ابدأ التسميع <Icon name="arrow" /></Link><div className="hero-art" aria-hidden="true"><span className="hero-orbit" /><span className="hero-star">✦</span><span className="hero-book">﴾﴿</span></div></article>
       <article className="progress-card"><div className="progress-ring"><b>{dailyGoal}د</b></div><div><span>وردك اليومي</span><h3>{completedRecitations} تسميعات مكتملة</h3><p>واصل تسجيل وردك اليومي لتبني تقدمًا حقيقيًا.</p></div></article>
     </section>
     <section className="quick-grid">

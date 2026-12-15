@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:just_audio/just_audio.dart';
 
 import '../state/session_store.dart';
 
@@ -12,7 +13,16 @@ class QuranScreen extends StatefulWidget {
 
 class _QuranScreenState extends State<QuranScreen> {
   int _surah = 1;
+  int _ayah = 1;
+  String _reciter = 'Alafasy_128kbps';
   Future<List<Map<String, dynamic>>>? _ayahs;
+  final AudioPlayer _player = AudioPlayer();
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
@@ -50,6 +60,26 @@ class _QuranScreenState extends State<QuranScreen> {
               },
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: DropdownButtonFormField<String>(
+              initialValue: _reciter,
+              decoration: const InputDecoration(
+                labelText: 'القارئ',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(value: 'Alafasy_128kbps', child: Text('مشاري العفاسي')),
+                DropdownMenuItem(value: 'Husary_128kbps', child: Text('محمود خليل الحصري')),
+                DropdownMenuItem(value: 'Minshawy_Murattal_128kbps', child: Text('محمد صديق المنشاوي')),
+                DropdownMenuItem(value: 'Abdul_Basit_Murattal_192kbps', child: Text('عبدالباسط عبدالصمد')),
+                DropdownMenuItem(value: 'Ghamadi_40kbps', child: Text('سعد الغامدي')),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _reciter = value);
+              },
+            ),
+          ),
           Expanded(
             child: FutureBuilder<List<Map<String, dynamic>>>(
               future: _ayahs,
@@ -78,6 +108,11 @@ class _QuranScreenState extends State<QuranScreen> {
                     final number = ayah['numberInSurah'] ?? index + 1;
                     return Card(
                       child: ListTile(
+                        onTap: () => _playAyah(number as int),
+                        trailing: Icon(
+                          _ayah == number ? Icons.graphic_eq_rounded : Icons.play_circle_outline_rounded,
+                          color: const Color(0xFF0D7054),
+                        ),
                         title: Text(
                           ayah['text'].toString(),
                           textDirection: TextDirection.rtl,
@@ -98,5 +133,15 @@ class _QuranScreenState extends State<QuranScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _playAyah(int ayah) async {
+    final surah = _surah.toString().padLeft(3, '0');
+    final verse = ayah.toString().padLeft(3, '0');
+    setState(() => _ayah = ayah);
+    await _player.setUrl(
+      'https://everyayah.com/data/$_reciter/$surah$verse.mp3',
+    );
+    await _player.play();
   }
 }

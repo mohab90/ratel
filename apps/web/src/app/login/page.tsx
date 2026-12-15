@@ -50,7 +50,9 @@ export default function LoginPage() {
   return (
     <main className="login-page">
       <section className="login-brand">
-        <div className="landing-logo">رِتل</div>
+        <img className="landing-logo-image" src="/retel-logo.jpg" alt="شعار رِتل" />
+        <div className="landing-logo">رِتــل</div>
+        <div className="brand-verse">رَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
         <h1>رحلتك إلى القرآن تبدأ بخطوة</h1>
         <p>تسميع صحيح، تجويد أصيل، ومرافقة من معلمين معتمدين في بيئة خيرية آمنة.</p>
         <div className="landing-quote">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</div>

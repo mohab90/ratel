@@ -283,7 +283,7 @@ export default function TeacherPage() {
     return (
       <main className="main">
         <section className="card token-form teacher-login">
-          <span className="brand-seal">رِتل</span>
+          <img className="brand-seal-image" src="/retel-logo.jpg" alt="رِتل" />
           <h1>مرحبًا بالمقرئ المعتمد</h1>
           <p className="muted">ادخل إلى تسميعاتك ومواعيدك وحلقاتك من مكان واحد.</p>
           {error && <p className="notice error">{error}</p>}
@@ -307,7 +307,7 @@ export default function TeacherPage() {
   return (
     <div className="teacher-shell">
       <aside className="sidebar teacher-sidebar">
-        <div className="brand">رِتل <small>للمقرئين</small></div>
+        <div className="brand dashboard-brand"><img src="/retel-logo.jpg" alt="رِتل" /><span>رِتــل<small>للمقرئين • رَتِّلِ الْقُرْآنَ تَرْتِيلًا</small></span></div>
         <div className={`presence-card ${status === 'AVAILABLE' ? 'online' : ''}`}>
           <strong>{status === 'AVAILABLE' ? 'متاح الآن' : status === 'BUSY' ? 'مشغول' : 'غير متاح'}</strong>
           <small>{profile?.teacherProfile?.displayName}</small>

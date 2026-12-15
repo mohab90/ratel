@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppShell } from '@/components/app-shell';
 import { Icon } from '@/components/icons';
@@ -8,6 +8,13 @@ import { apiRequest, getToken } from '@/lib/api';
 import { arabicNumber, surahs } from '@/lib/quran';
 
 type Ayah = { numberInSurah?: number; number?: number; text: string };
+const reciters = [
+  ['Alafasy_128kbps', 'مشاري العفاسي'],
+  ['Husary_128kbps', 'محمود خليل الحصري'],
+  ['Minshawy_Murattal_128kbps', 'محمد صديق المنشاوي'],
+  ['Abdul_Basit_Murattal_192kbps', 'عبدالباسط عبدالصمد'],
+  ['Ghamadi_40kbps', 'سعد الغامدي']
+] as const;
 
 export default function QuranPage() {
   const router = useRouter();
@@ -20,6 +27,9 @@ export default function QuranPage() {
   const [ayahs, setAyahs] = useState<Ayah[]>([]);
   const [loadingAyahs, setLoadingAyahs] = useState(false);
   const [sourceError, setSourceError] = useState('');
+  const [reciter, setReciter] = useState<string>('Alafasy_128kbps');
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const filtered = useMemo(() => surahs.map((item, index) => ({ item, index: index + 1 })).filter(({ item, index }) => !query || String(item[0]).includes(query) || String(index) === query), [query]);
 
@@ -65,6 +75,29 @@ export default function QuranPage() {
     router.push(`/record?surah=${surah}&from=${range[0]}&to=${range.at(-1)}`);
   }
 
+  async function playAyah(number = ayah) {
+    if (!surah || !audioRef.current) return;
+    const audio = audioRef.current;
+    audio.src = `https://everyayah.com/data/${reciter}/${String(surah).padStart(3, '0')}${String(number).padStart(3, '0')}.mp3`;
+    try {
+      await audio.play();
+      setPlaying(true);
+      setAyah(number);
+    } catch {
+      setNotice('تعذر تشغيل التلاوة. تحقق من اتصال الشبكة ثم أعد المحاولة.');
+    }
+  }
+
+  function togglePlayback() {
+    if (!audioRef.current) return;
+    if (playing) {
+      audioRef.current.pause();
+      setPlaying(false);
+    } else {
+      void playAyah();
+    }
+  }
+
   if (surah) {
     const data = surahs[surah - 1];
     return <AppShell>
@@ -85,13 +118,29 @@ export default function QuranPage() {
           })}
         </div>
       </section>
+      <div className="reciter-control">
+        <label>القارئ
+          <select value={reciter} onChange={(event) => {
+            setReciter(event.target.value);
+            if (audioRef.current && playing) {
+              audioRef.current.pause();
+              setPlaying(false);
+            }
+          }}>{reciters.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+        </label>
+        <button className="secondary-button" onClick={togglePlayback}>{playing ? 'إيقاف التلاوة' : 'استماع للآية'}</button>
+        <audio ref={audioRef} onEnded={() => {
+          setPlaying(false);
+          if (ayah < Number(data[1])) void playAyah(ayah + 1);
+        }} />
+      </div>
       <div className="reader-actions">
         <button className="secondary-button" onClick={() => { setSelected([]); setAyah(Math.max(1, ayah - 1)); }}>الآية السابقة</button>
         <button className="secondary-button" onClick={() => { setSelected([]); setAyah(Math.min(Number(data[1]), ayah + 1)); }}>الآية التالية</button>
         <button className="secondary-button" onClick={() => void savePosition()}>حفظ الموضع</button>
         <button className="primary-button" onClick={startRecitation}>سَمِّع المختار</button>
       </div>
-      <p className="source-note">المصدر التجريبي: AlQuran Cloud — لا يولد التطبيق نص القرآن آليًا. يجب اعتماد مصدر الجهة قبل الإنتاج.</p>
+      <p className="source-note">النص العثماني من مشروع Quran JSON / Tanzil المفتوح المصدر؛ الصوت آيةً بآية من EveryAyah. لا يولد التطبيق النص أو يعدّله.</p>
     </AppShell>;
   }
 

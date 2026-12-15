@@ -18,11 +18,11 @@ const values = {
   SEED_TEACHER_PHONE: '+201000000002',
   SEED_STUDENT_PHONE: '+201000000003',
   SEED_DEMO_DATA: 'true',
-  QURAN_SOURCE_PROVIDER: 'alquran-cloud',
-  QURAN_SOURCE_ID: 'alquran-cloud',
-  QURAN_SOURCE_VERSION: 'quran-uthmani',
-  QURAN_SOURCE_LICENSE: 'https://alquran.cloud/terms-and-conditions',
-  QURAN_SOURCE_URL: 'https://api.alquran.cloud/v1',
+  QURAN_SOURCE_PROVIDER: 'quran-json',
+  QURAN_SOURCE_ID: 'risan/quran-json',
+  QURAN_SOURCE_VERSION: 'uthmani',
+  QURAN_SOURCE_LICENSE: 'https://github.com/risan/quran-json/blob/main/LICENSE.txt',
+  QURAN_SOURCE_URL: 'https://quran-json.risanb.com',
   WEBRTC_DEMO_PROVIDER: 'jitsi'
 };
 

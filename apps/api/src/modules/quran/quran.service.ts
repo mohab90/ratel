@@ -16,6 +16,9 @@ export class QuranService {
   }
 
   surahs(): Promise<unknown> {
+    if (process.env.QURAN_SOURCE_PROVIDER === 'quran-json') {
+      return this.fetchSource('chapters.json');
+    }
     if (process.env.QURAN_SOURCE_PROVIDER === 'alquran-cloud') {
       return this.fetchAlQuranCloud('surah');
     }
@@ -25,6 +28,14 @@ export class QuranService {
   ayahs(surah: string): Promise<unknown> {
     if (!/^(?:[1-9]|[1-9]\d|1(?:0\d|1[0-4]))$/.test(surah)) {
       throw new BadRequestException('معرف السورة غير صالح');
+    }
+    if (process.env.QURAN_SOURCE_PROVIDER === 'quran-json') {
+      return this.fetchSource<{ verses: Array<{ text: string; id: number }> }>(
+        `text/uthmani/chapters/${surah}.json`
+      ).then((payload) => payload.verses.map((verse) => ({
+        numberInSurah: verse.id,
+        text: verse.text
+      })));
     }
     if (process.env.QURAN_SOURCE_PROVIDER === 'alquran-cloud') {
       return this.fetchAlQuranCloud(`surah/${surah}/quran-uthmani`, true);

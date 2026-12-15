@@ -37,14 +37,14 @@ class HomeScreen extends StatelessWidget {
             onTap: () => context.push('/recitation'),
           ),
           _FeatureCard(
-            icon: Icons.groups_rounded,
+            icon: Icons.workspace_premium_rounded,
             title: 'المقرئون المتاحون',
             subtitle: 'ابحث في قسمك عن مقرئ معتمد',
             color: const Color(0xFF387E6F),
             onTap: () => context.push('/teachers'),
           ),
           _FeatureCard(
-            icon: Icons.people_alt_rounded,
+            icon: Icons.diversity_3_rounded,
             title: 'حلقات التجويد',
             subtitle: 'انضم إلى مجموعة أسبوعية مجانية',
             color: const Color(0xFFB58D3A),

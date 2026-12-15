@@ -34,9 +34,17 @@ class _AuthScreenState extends State<AuthScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.menu_book_rounded, size: 72, color: Color(0xFF0D7054)),
+                  Image.asset('assets/retel-logo.png', height: 112, fit: BoxFit.contain),
                   const SizedBox(height: 16),
                   Text('رِتــل', textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.bold)),
+                  Text(
+                    'رَتِّلِ الْقُرْآنَ تَرْتِيلًا',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: const Color(0xFFB58D3A),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   const Text('تعلم القرآن والتجويد في مجتمع خيرِي آمن', textAlign: TextAlign.center),
                   const SizedBox(height: 32),

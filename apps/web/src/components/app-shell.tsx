@@ -39,7 +39,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-shell">
       <aside className="web-sidebar">
-        <Link className="logo-lockup" href="/home"><span className="logo-word">رِتل</span><small>القرآن نور القلب</small></Link>
+        <Link className="logo-lockup" href="/home">
+          <span className="brand-row">
+            <img className="brand-logo" src="/retel-logo.jpg" alt="شعار رِتل" />
+            <span className="logo-word">رِتــل</span>
+          </span>
+          <small>رَتِّلِ الْقُرْآنَ تَرْتِيلًا</small>
+        </Link>
         <nav className="desktop-nav">
           {links.map(([href, icon, label]) => <Link key={href} className={path.startsWith(href) ? 'active' : ''} href={href}><Icon name={icon} />{label}</Link>)}
         </nav>

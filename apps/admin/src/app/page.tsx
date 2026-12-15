@@ -213,7 +213,7 @@ export default function AdminPage() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand">رِتل</div>
+        <div className="brand dashboard-brand"><img src="/retel-logo.jpg" alt="رِتل" /><span>رِتــل<small>رَتِّلِ الْقُرْآنَ تَرْتِيلًا</small></span></div>
         {[
           ['dashboard', 'المؤشرات'],
           ['applications', 'طلبات الاعتماد'],

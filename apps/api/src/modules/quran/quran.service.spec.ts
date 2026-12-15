@@ -48,4 +48,25 @@ describe('QuranService', () => {
     );
     fetchMock.mockRestore();
   });
+
+  it('adapts the GitHub-backed Quran JSON Uthmani text', async () => {
+    process.env.QURAN_SOURCE_PROVIDER = 'quran-json';
+    process.env.QURAN_SOURCE_ID = 'risan/quran-json';
+    process.env.QURAN_SOURCE_VERSION = 'uthmani';
+    process.env.QURAN_SOURCE_LICENSE = 'CC-BY-SA-4.0';
+    process.env.QURAN_SOURCE_URL = 'https://quran-json.risanb.com';
+    const fetchMock = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({ verses: [{ id: 1, text: 'verified text' }] })
+    } as Response);
+
+    await expect(new QuranService().ayahs('1')).resolves.toEqual([
+      { numberInSurah: 1, text: 'verified text' }
+    ]);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://quran-json.risanb.com/text/uthmani/chapters/1.json',
+      expect.any(Object)
+    );
+    fetchMock.mockRestore();
+  });
 });

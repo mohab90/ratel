@@ -8,8 +8,8 @@ await rm(output, { recursive: true, force: true });
 await mkdir(resolve(output, 'assets'), { recursive: true });
 await cp(resolve(root, 'prototype'), output, { recursive: true });
 await copyFile(
-  resolve(root, 'retl-exact-layout-request.png'),
-  resolve(output, 'assets', 'retl-exact-layout-request.png')
+  resolve(root, 'apps', 'web', 'public', 'retel-logo.jpg'),
+  resolve(output, 'assets', 'retel-logo.jpg')
 );
 
 const pages = ['index.html', 'portal.html', 'teacher-dashboard.html', 'admin-dashboard.html'];
@@ -19,7 +19,7 @@ for (const page of pages) {
   await writeFile(
     path,
     source
-      .replaceAll('../retl-exact-layout-request.png', 'assets/retl-exact-layout-request.png')
+      .replaceAll('../retl-exact-layout-request.png', 'assets/retel-logo.jpg')
   );
 }
 

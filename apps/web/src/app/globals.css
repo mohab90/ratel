@@ -31,6 +31,13 @@ img { max-width: 100%; }
 .web-sidebar:after { content: ""; position: absolute; width: 230px; height: 230px; border: 1px solid #ffffff12; border-radius: 70px; bottom: -100px; left: -90px; transform: rotate(25deg); }
 .logo-lockup { display: block; color: white; text-decoration: none; margin-bottom: 42px; }
 .logo-word { display: block; font: 700 43px "Noto Naskh Arabic"; line-height: 1; }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.brand-logo { width: 68px; height: 68px; object-fit: contain; border-radius: 18px; background: #fff; padding: 4px; }
+.landing-logo-image { width: 150px; height: 150px; object-fit: contain; border-radius: 35px; background: white; padding: 8px; box-shadow: 0 22px 45px #073b2c1c; margin-bottom: 16px; }
+.brand-verse { font: 600 27px "Noto Naskh Arabic"; color: #f2ce75; margin: -4px 0 20px; }
+.reciter-control { display: flex; align-items: center; gap: 12px; margin: 14px 0; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 16px; }
+.reciter-control label { flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.reciter-control select { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: white; color: var(--text); }
 .logo-lockup small { opacity: .65; }
 .desktop-nav { display: grid; gap: 7px; }
 .desktop-nav a { display: flex; align-items: center; gap: 13px; color: #d8e8e0; padding: 13px 14px; border-radius: 14px; text-decoration: none; font-weight: 500; transition: .2s; }
@@ -68,6 +75,15 @@ img { max-width: 100%; }
 
 .journey-grid { display: grid; grid-template-columns: 1.55fr .75fr; gap: 18px; margin-bottom: 18px; }
 .hero-card { position: relative; overflow: hidden; min-height: 230px; padding: 31px; border-radius: 27px; color: white; background: linear-gradient(130deg, #063b2d, #0a7a58); box-shadow: 0 20px 42px #064e3b22; }
+.hero-card h2, .hero-card p, .hero-card a { position: relative; z-index: 2; }
+.hero-art { position: absolute; left: 34px; top: 38px; width: 150px; height: 150px; }
+.hero-orbit { position: absolute; inset: 0; border: 1px solid #ffffff46; border-radius: 50%; animation: orbit 7s linear infinite; }
+.hero-orbit:after { content: ""; position: absolute; width: 10px; height: 10px; background: #f3ce76; border-radius: 50%; right: 17px; top: 8px; box-shadow: 0 0 18px #f3ce76; }
+.hero-star { position: absolute; color: #f3ce76; left: 7px; bottom: 13px; font-size: 21px; animation: glow 2.2s ease-in-out infinite; }
+.hero-book { position: absolute; inset: 38px 32px 29px; display: grid; place-items: center; border-radius: 8px 22px 22px 8px; color: #07513e; background: linear-gradient(90deg, #fff8df 49%, #e5f3ec 50%); font: 700 30px "Noto Naskh Arabic"; box-shadow: 0 18px 30px #001f1642; animation: book-float 3.3s ease-in-out infinite; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes glow { 50% { opacity: .4; transform: scale(.75) rotate(22deg); } }
+@keyframes book-float { 50% { transform: translateY(-8px) rotate(2deg); } }
 .hero-card:after { content: "رِتل"; position: absolute; left: -10px; bottom: -45px; font: 700 110px "Noto Naskh Arabic"; opacity: .06; }
 .hero-kicker { display: inline-block; padding: 6px 10px; border: 1px solid #ffffff21; border-radius: 99px; background: #ffffff13; font-size: 11px; }
 .hero-card h2 { font-size: 32px; margin: 17px 0 5px; }
