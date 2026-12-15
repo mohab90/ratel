@@ -20,10 +20,24 @@ for (const page of pages) {
     path,
     source
       .replaceAll('../retl-exact-layout-request.png', 'assets/retl-exact-layout-request.png')
-      .replaceAll('href="portal.html"', 'href="index.html"')
   );
 }
 
-await copyFile(resolve(output, 'portal.html'), resolve(output, 'index.html'));
+const studentPath = resolve(output, 'index.html');
+const studentSite = resolve(output, 'student.html');
+await copyFile(studentPath, studentSite);
+for (const dashboard of ['teacher-dashboard.html', 'admin-dashboard.html']) {
+  const dashboardPath = resolve(output, dashboard);
+  await writeFile(
+    dashboardPath,
+    (await readFile(dashboardPath, 'utf8')).replaceAll(
+      'href="portal.html"',
+      'href="index.html"'
+    )
+  );
+}
+const portal = (await readFile(resolve(output, 'portal.html'), 'utf8'))
+  .replaceAll('href="index.html"', 'href="student.html"');
+await writeFile(studentPath, portal);
 await rm(resolve(output, 'portal.html'));
 console.log(`تم إنشاء معاينة GitHub Pages في ${output}`);
