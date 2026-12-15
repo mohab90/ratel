@@ -8,6 +8,7 @@ import { apiRequest, getToken } from '@/lib/api';
 import { arabicNumber, surahs } from '@/lib/quran';
 
 type Ayah = { numberInSurah?: number; number?: number; text: string };
+type PageAyah = Ayah & { surah?: { number: number } };
 const reciters = [
   ['Alafasy_128kbps', 'مشاري العفاسي'],
   ['Husary_128kbps', 'محمود خليل الحصري'],
@@ -29,6 +30,8 @@ export default function QuranPage() {
   const [sourceError, setSourceError] = useState('');
   const [reciter, setReciter] = useState<string>('Alafasy_128kbps');
   const [playing, setPlaying] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageMode, setPageMode] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const filtered = useMemo(() => surahs.map((item, index) => ({ item, index: index + 1 })).filter(({ item, index }) => !query || String(item[0]).includes(query) || String(index) === query), [query]);
@@ -44,7 +47,7 @@ export default function QuranPage() {
   }, []);
 
   useEffect(() => {
-    if (!surah) return;
+    if (!surah || pageMode) return;
     setLoadingAyahs(true);
     setSourceError('');
     apiRequest<{ data: Ayah[] | { data: Ayah[] } }>(`/quran/surahs/${surah}/ayahs`)
@@ -57,7 +60,28 @@ export default function QuranPage() {
         setSourceError(cause instanceof Error ? cause.message : 'تعذر تحميل النص المعتمد');
       })
       .finally(() => setLoadingAyahs(false));
-  }, [surah]);
+  }, [surah, pageMode]);
+
+  async function openPage(target: number) {
+    const safePage = Math.min(604, Math.max(1, target || 1));
+    setPage(safePage);
+    setPageMode(true);
+    setLoadingAyahs(true);
+    setSourceError('');
+    try {
+      const response = await fetch(`https://api.alquran.cloud/v1/page/${safePage}/quran-uthmani`);
+      if (!response.ok) throw new Error('تعذر تحميل صفحة المصحف');
+      const payload = await response.json() as { data: { ayahs: PageAyah[] } };
+      setAyahs(payload.data.ayahs);
+      setSurah(payload.data.ayahs[0]?.surah?.number ?? 1);
+      setAyah(payload.data.ayahs[0]?.numberInSurah ?? 1);
+    } catch (cause) {
+      setAyahs([]);
+      setSourceError(cause instanceof Error ? cause.message : 'تعذر تحميل صفحة المصحف');
+    } finally {
+      setLoadingAyahs(false);
+    }
+  }
 
   async function savePosition() {
     if (!surah) return;
@@ -78,7 +102,10 @@ export default function QuranPage() {
   async function playAyah(number = ayah) {
     if (!surah || !audioRef.current) return;
     const audio = audioRef.current;
-    audio.src = `https://everyayah.com/data/${reciter}/${String(surah).padStart(3, '0')}${String(number).padStart(3, '0')}.mp3`;
+    const pageAyah = pageMode ? ayahs[number - 1] as PageAyah | undefined : undefined;
+    const selectedSurah = pageAyah?.surah?.number ?? surah;
+    const selectedAyah = pageAyah?.numberInSurah ?? number;
+    audio.src = `https://everyayah.com/data/${reciter}/${String(selectedSurah).padStart(3, '0')}${String(selectedAyah).padStart(3, '0')}.mp3`;
     try {
       await audio.play();
       setPlaying(true);
@@ -101,10 +128,15 @@ export default function QuranPage() {
   if (surah) {
     const data = surahs[surah - 1];
     return <AppShell>
-      <div className="reader-head"><button className="back-button" onClick={() => setSurah(null)}>‹ الفهرس</button><div><span className="eyebrow">المصحف الشريف</span><h1>سورة {data[0]}</h1></div><div className="font-buttons"><button onClick={() => setFontSize(Math.max(20, fontSize - 2))}>أ−</button><button onClick={() => setFontSize(Math.min(38, fontSize + 2))}>أ+</button></div></div>
+      <div className="reader-head"><button className="back-button" onClick={() => { setSurah(null); setPageMode(false); }}>‹ الفهرس</button><div><span className="eyebrow">المصحف الشريف</span><h1>{pageMode ? `صفحة ${arabicNumber(page)}` : `سورة ${data[0]}`}</h1></div><div className="font-buttons"><button onClick={() => setFontSize(Math.max(20, fontSize - 2))}>أ−</button><button onClick={() => setFontSize(Math.min(38, fontSize + 2))}>أ+</button></div></div>
+      <div className="page-turner">
+        <button className="secondary-button" onClick={() => void openPage(page - 1)}>‹ السابقة</button>
+        <label>صفحة <input type="number" min={1} max={604} value={page} onChange={(event) => setPage(Number(event.target.value))} onBlur={() => void openPage(page)} /></label>
+        <button className="secondary-button" onClick={() => void openPage(page + 1)}>التالية ›</button>
+      </div>
       {notice && <div className="alert">{notice}</div>}
       <section className="quran-reader">
-        <div className="reader-meta"><span>{arabicNumber(Number(data[1]))} آية • {data[2]}</span><span>الآية {arabicNumber(ayah)} • صفحة {data[3]}</span></div>
+        <div className="reader-meta"><span>{pageMode ? `${arabicNumber(ayahs.length)} آية في الصفحة` : `${arabicNumber(Number(data[1]))} آية • ${data[2]}`}</span><span>الآية {arabicNumber(ayah)} • صفحة {arabicNumber(pageMode ? page : Number(data[3]))}</span></div>
         <div className="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         {loadingAyahs && <div className="app-loading"><span className="loader" /><p>جارٍ تحميل النص المعتمد…</p></div>}
         {sourceError && <div className="alert error">{sourceError}</div>}
@@ -148,7 +180,7 @@ export default function QuranPage() {
     <div className="page-heading"><div><span className="eyebrow">المصحف الشريف</span><h1>اقرأ واحفظ وسَمِّع</h1><p>فهرس كامل للسور مع ربط القراءة والتحديد والتسميع بمعرفات ثابتة.</p></div></div>
     <label className="search-box wide"><Icon name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث باسم السورة أو رقمها" /></label>
     <div className="surah-grid">
-      {filtered.map(({ item, index }) => <button className="surah-card" key={index} onClick={() => { setSurah(index); setAyah(1); setSelected([]); }}>
+      {filtered.map(({ item, index }) => <button className="surah-card" key={index} onClick={() => { setPageMode(false); setSurah(index); setAyah(1); setSelected([]); }}>
         <span className="surah-number">{index}</span><span><b>سورة {item[0]}</b><small>{item[2]} • {item[1]} آية • ص {item[3]}</small></span><Icon name="arrow" />
       </button>)}
     </div>
