@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>رِتل - مقترح التصميم المحسّن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--forest:#0d3f32;--green:#0b7d5c;--green2:#075541;--mint:#e7f3ed;--gold:#d4a33e;--cream:#fbf8f0;--ink:#183b30;--muted:#718079;--line:#e3e9e4}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 15%,#eaf5ef 0 16%,transparent 38%),linear-gradient(135deg,#dfece6,#f6ecd8);font-family:"IBM Plex Sans Arabic",Arial,sans-serif;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:28px}
+    button{font-family:inherit}.stage{display:flex;gap:65px;align-items:center;max-width:1180px}.intro{max-width:390px}.intro-logo{width:150px;height:150px;object-fit:cover;border-radius:38px;box-shadow:0 25px 55px #0d3f3226;display:block;margin-bottom:24px}.intro h1{font:700 58px "Noto Naskh Arabic";margin:0 0 4px;color:var(--forest);letter-spacing:-2px}.intro p{line-height:2;color:#52665d;font-size:16px}.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffffbf;border:1px solid #fff;padding:8px 14px;border-radius:99px;font-size:13px;color:var(--green2);font-weight:700;box-shadow:0 8px 25px #254b3a0d}
+    .phone{width:390px;height:820px;background:linear-gradient(150deg,#18201d,#050706);border:1px solid #313d38;border-radius:52px;padding:11px;box-shadow:0 42px 90px #173c2d47,0 0 0 2px #ffffff80 inset;position:relative}.screen{height:100%;background:linear-gradient(#fffdf8,var(--cream));border-radius:41px;overflow:hidden;position:relative}.notch{position:absolute;top:13px;left:50%;translate:-50%;width:112px;height:27px;border-radius:20px;background:#090c0b;z-index:5}
+    .page{height:calc(100% - 84px);overflow:auto;padding:51px 19px 28px;scrollbar-width:none;animation:fade .28s cubic-bezier(.2,.8,.2,1)}.page::-webkit-scrollbar{display:none}.page.hidden{display:none}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.brand{display:flex;align-items:center;gap:10px;font:700 27px "Noto Naskh Arabic";color:var(--forest)}.logo-mark{width:43px;height:43px;object-fit:cover;border-radius:14px;box-shadow:0 5px 15px #0002}.profile-wrap{display:flex;gap:9px;align-items:center}.bell{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:13px;display:grid;place-items:center;color:var(--forest)}.profile{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,var(--mint),#fff);display:grid;place-items:center;color:var(--green);font-weight:bold;border:1px solid white;box-shadow:0 5px 18px #123a290f}
+    .welcome h2{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.6px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+    .hero{margin:22px 0 17px;background:linear-gradient(128deg,#063c2d,#087655);border-radius:28px;padding:24px 22px;color:white;position:relative;overflow:hidden;box-shadow:0 18px 38px #07554127}.hero:before{content:"";position:absolute;width:175px;height:175px;background:url('../retl-exact-layout-request.png') center/cover;border-radius:50%;left:-48px;top:-45px;opacity:.13;filter:saturate(.8)}.hero:after{content:"";position:absolute;width:70px;height:70px;border:1px solid #fff2;border-radius:23px;transform:rotate(24deg);left:28px;bottom:-25px}.hero-label{display:inline-flex;align-items:center;gap:7px;font-size:10px;background:#ffffff17;border:1px solid #ffffff1c;border-radius:99px;padding:5px 9px;margin-bottom:10px}.hero h3{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.5px}.hero p{margin:0 0 18px;color:#e8f4ee;font-size:12px;line-height:1.8;max-width:265px}.white-btn{border:0;background:#fff;color:var(--forest);font-weight:700;border-radius:15px;padding:12px 18px;box-shadow:0 7px 18px #001f162c;display:inline-flex;align-items:center;gap:8px}
+    .quick{display:grid;grid-template-columns:1fr 1fr;gap:11px}.quick-card{border:1px solid #edf0eb;background:linear-gradient(#fff,#fefefc);border-radius:23px;padding:15px;text-align:right;box-shadow:0 9px 26px #183b300b;cursor:pointer;transition:transform .22s,box-shadow .22s}.quick-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #183b3015}.quick-card .icon{width:45px;height:45px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#f2f8f5,#dfede6);color:var(--green);font-size:20px;margin-bottom:11px}.quick-card .icon.gold{background:#fff6e5;color:#a77b22}.quick-card strong{display:block;font-size:15px}.quick-card span{display:block;margin-top:3px;color:var(--muted);font-size:10.5px;line-height:1.6}
+    .section-title{display:flex;justify-content:space-between;margin:23px 2px 11px;align-items:center}.section-title h3{margin:0;font-size:17px}.section-title button{border:0;background:none;color:var(--green);font-weight:bold;font-size:12px}
+    .teacher{display:flex;gap:12px;padding:13px 12px;background:#fff;border:1px solid #e7ebe7;border-radius:19px;margin-bottom:9px;align-items:center;box-shadow:0 7px 21px #193e2b07}.teacher .avatar{flex:none}.avatar{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#eaf5ef,#d8e9df);display:grid;place-items:center;color:var(--green);font-weight:bold}.teacher strong{display:block;font-size:14px}.teacher small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.status{margin-right:auto;font-size:10px;background:#e8f6ee;color:#147347;padding:6px 8px;border-radius:99px;white-space:nowrap;font-weight:bold}.status.soon{background:#fff3d9;color:#8b651a}
+    nav{position:absolute;bottom:0;width:100%;height:84px;background:#fffffff7;backdrop-filter:blur(18px);border-top:1px solid #edf0eb;display:flex;justify-content:space-around;align-items:center;padding:9px 10px 12px;box-shadow:0 -8px 28px #163f3105}.nav{border:0;background:none;color:#8c9891;display:grid;gap:4px;place-items:center;font-size:9.5px;min-width:60px;border-radius:16px;padding:8px 7px;transition:.2s}.nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav.active{color:var(--green);font-weight:700;background:linear-gradient(145deg,#edf7f1,#e7f2ec);box-shadow:inset 0 0 0 1px #dcebe3}
+    .head{display:flex;gap:12px;align-items:center;margin-bottom:23px}.head h2{font-size:22px;margin:0}.back{border:1px solid var(--line);background:white;width:40px;height:40px;border-radius:13px;font-size:22px;color:var(--green)}.search{width:100%;border:1px solid var(--line);border-radius:16px;padding:14px;background:white;font:inherit;margin-bottom:14px;box-shadow:0 5px 16px #193e2b05}.filter-row{display:flex;gap:8px;overflow:auto;margin-bottom:17px;padding-bottom:3px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 13px;border-radius:99px;color:var(--muted);font-size:12px}.chip.active{background:var(--forest);border-color:var(--forest);color:white}
+    .record-card{height:315px;background:radial-gradient(circle,#e6f3ec,#fbfdfb 65%);border:1px solid #e7eee8;border-radius:30px;display:grid;place-items:center;text-align:center;margin-top:23px;padding:24px}.mic{width:122px;height:122px;border-radius:50%;background:linear-gradient(145deg,#0b8b64,#07523f);color:white;border:11px solid #d7ece1;display:grid;place-items:center;font-size:46px;box-shadow:0 13px 30px #0d70544a;cursor:pointer}.wave{font-size:27px;letter-spacing:3px;color:#6cab90;margin:15px 0}.selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{padding:13px;background:white;border:1px solid var(--line);border-radius:16px;font-size:12px;color:var(--muted)}.field strong{color:var(--ink);font-size:14px}.send{width:100%;margin-top:16px;border:0;background:linear-gradient(135deg,var(--green2),var(--green));color:white;padding:15px;border-radius:16px;font-weight:bold;box-shadow:0 8px 20px #0d705422}
+    .group{background:white;border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:12px;box-shadow:0 8px 23px #193e2b08}.group-top{display:flex;justify-content:space-between;gap:12px}.group h3{margin:0 0 5px}.group p{font-size:12px;color:var(--muted);margin:4px 0}.bar{height:7px;background:#edf1ee;border-radius:9px;margin:15px 0 8px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--gold),#e6c06a);border-radius:9px}
+    .upcoming{display:flex;gap:12px;align-items:center;padding:14px;background:linear-gradient(100deg,#f5faf7,#fff);border:1px solid #e4ece6;border-radius:20px}.date-tile{width:48px;height:52px;border-radius:15px;background:#fff3dc;color:#976f20;display:grid;place-items:center;line-height:1;font-size:11px}.date-tile b{font-size:19px}.upcoming strong{font-size:13px}.upcoming small{display:block;color:var(--muted);font-size:10.5px;margin-top:4px}.upcoming .arrow{margin-right:auto;color:var(--green)}
+    .journey{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-bottom:12px}.mini-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:13px;box-shadow:0 8px 22px #183b3007}.mini-card .kicker{font-size:10px;color:var(--muted)}.mini-card b{display:block;font-size:18px;color:var(--forest);margin:3px 0}.progress-ring{width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--gold) 0 72%,#edf1ed 72%);display:grid;place-items:center}.progress-ring:after{content:"72%";width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--green)}
+    .avatar.teacher-photo{background:linear-gradient(145deg,#d8eee3,#f9e7bd);font-family:"Noto Naskh Arabic";font-size:21px}.live-dot{display:inline-block;width:6px;height:6px;background:#19a56d;border-radius:50%;box-shadow:0 0 0 4px #19a56d18;margin-left:4px}.teacher.clickable{cursor:pointer;transition:.2s}.teacher.clickable:hover{transform:translateY(-2px);border-color:#cce2d6}
+    .icon-button{width:43px;height:43px;border:1px solid var(--line);background:#fff;border-radius:15px;display:grid;place-items:center;color:var(--green);position:relative}.icon-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.badge-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px white}
+    .message-list{display:grid;gap:10px}.conversation{display:flex;gap:11px;align-items:center;padding:13px;background:#fff;border:1px solid var(--line);border-radius:19px;cursor:pointer;box-shadow:0 7px 21px #193e2b06}.conversation .body{min-width:0;flex:1}.conversation strong{display:flex;justify-content:space-between;font-size:13px}.conversation p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 0;font-size:11px;color:var(--muted)}.conversation time{font-size:9px;color:#9aa39e}.unread{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:9px}
+    .chat-header{display:flex;align-items:center;gap:10px;margin:-5px 0 16px}.chat-header .body{flex:1}.chat-header strong{display:block;font-size:14px}.chat-header small{font-size:10px;color:var(--green)}.chat-area{height:390px;overflow:auto;padding:14px 3px;display:flex;flex-direction:column;gap:11px}.bubble{max-width:80%;padding:11px 13px;border-radius:17px;font-size:12px;line-height:1.7}.bubble.in{align-self:flex-start;background:#edf6f1;border-bottom-right-radius:5px}.bubble.out{align-self:flex-end;background:var(--green2);color:#fff;border-bottom-left-radius:5px}.audio-bubble{display:flex;align-items:center;gap:9px;min-width:205px}.play{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--green);display:grid;place-items:center}.chat-audio-wave{height:24px;flex:1;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 6px);opacity:.35}.chat-compose{display:flex;gap:8px;align-items:center;margin-top:12px}.chat-compose input{flex:1;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fff;font-family:inherit}.chat-compose button{width:43px;height:43px;border:0;border-radius:15px;background:var(--green);color:#fff}
+    .recitation-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:0 7px 20px #193e2b06}.recitation-top{display:flex;justify-content:space-between;gap:10px}.recitation-top strong{font-size:14px}.recitation-item p{font-size:11px;color:var(--muted);margin:6px 0 11px}.recitation-meta{display:flex;align-items:center;gap:8px}.mini-wave{height:25px;display:flex;align-items:center;gap:2px;flex:1}.mini-wave i{width:3px;background:#9bcab5;border-radius:4px;display:block}.state-pill{font-size:9px;padding:5px 8px;border-radius:99px;background:#fff4db;color:#916a20}.state-pill.reviewed{background:#e6f5ed;color:#177348}
+    .teacher-hero{text-align:center;background:linear-gradient(145deg,#eff8f3,#fff);border:1px solid #e2ece5;border-radius:27px;padding:21px;margin-bottom:16px}.teacher-hero .avatar{width:78px;height:78px;border-radius:25px;margin:0 auto 10px;font-size:32px}.teacher-hero h2{font-size:20px;margin:0}.teacher-hero p{font-size:11px;color:var(--muted);margin:4px 0 10px}.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.service{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px;text-align:center}.service b{display:block;font-size:11px}.service small{color:var(--green);font-size:9px}.profile-action{display:grid;grid-template-columns:1fr 1fr;gap:9px}.profile-action button{border:0;border-radius:14px;padding:13px;font-weight:700;background:var(--green);color:#fff}.profile-action button.alt{background:#e9f4ef;color:var(--green)}
+    .fab-menu{position:absolute;left:20px;bottom:98px;width:45px;height:45px;border-radius:50%;border:0;background:linear-gradient(145deg,var(--gold),#b78324);color:#fff;box-shadow:0 8px 22px #9d742a44;font-size:24px;z-index:5}
+    .subnav{display:flex;gap:8px;margin-bottom:15px}.subnav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 5px;color:var(--muted);font-size:11px}.subnav button.active{background:var(--forest);border-color:var(--forest);color:#fff}
+    .surah-list{display:grid;gap:8px;margin-top:14px;max-height:520px;overflow:auto;padding-left:3px}.surah-row{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#fff;border-radius:17px;padding:11px 13px;cursor:pointer;transition:.18s}.surah-row:hover{border-color:#b9d8c9;transform:translateY(-1px)}.surah-number{width:38px;height:38px;border-radius:13px;background:#eef6f1;display:grid;place-items:center;color:var(--green);font-size:12px;font-weight:700}.surah-row strong{font:700 17px "Noto Naskh Arabic"}.surah-row small{display:block;color:var(--muted);font-size:10px}.surah-arrow{margin-right:auto;color:#9aaa9f}.quran-head{display:flex;gap:8px}.quran-head button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;color:var(--green)}.reader-nav{display:flex;align-items:center;justify-content:space-between;margin:14px 0}.reader-nav button{border:1px solid var(--line);background:#fff;width:38px;height:38px;border-radius:12px;color:var(--green)}.reader-nav span{font-size:12px;color:var(--muted)}.mushaf.interactive{min-height:390px;font-family:"Noto Naskh Arabic";position:relative;padding-top:34px}.mushaf.interactive .surah-title{font-size:17px;color:var(--forest);display:block;margin-bottom:14px}.selectable-ayah{padding:3px 5px;border-radius:8px;cursor:pointer;transition:.18s}.selectable-ayah:hover,.selectable-ayah.selected{background:#f6e9bf;color:#514319;box-shadow:0 0 0 2px #e7d69a}.reader-toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.reader-toolbar button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 5px;color:var(--forest);font-size:10px}.reader-toolbar button.primary{background:var(--forest);color:#fff}.font-controls{display:flex;gap:5px;align-items:center}.font-controls button{width:31px;height:31px;border:1px solid var(--line);background:#fff;border-radius:10px}
+    .calendar{background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px;margin-bottom:14px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-head strong{font-size:14px}.calendar-head button{border:0;background:#eef6f1;color:var(--green);border-radius:10px;width:32px;height:32px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{padding:9px 2px;border-radius:12px;font-size:10px;color:var(--muted)}.day b{display:block;font-size:13px;color:var(--ink);margin-top:4px}.day.active{background:var(--forest);color:#dceee6}.day.active b{color:#fff}.appointment{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px;margin-bottom:10px;display:flex;gap:11px;align-items:center}.appointment-time{width:55px;text-align:center;color:var(--green);font-weight:700}.appointment-time b{display:block;font-size:16px}.appointment-body{flex:1}.appointment-body strong{display:block;font-size:13px}.appointment-body small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.appointment-actions{display:flex;gap:6px;margin-top:10px}.appointment-actions button{border:1px solid var(--line);background:#f9fbf9;border-radius:9px;padding:7px 9px;font-size:9px}
+    .detail-hero{position:relative;background:linear-gradient(145deg,#064130,#087858);color:#fff;border-radius:26px;padding:20px;overflow:hidden;margin-bottom:16px}.detail-hero:after{content:"";position:absolute;width:120px;height:120px;background:url('../retl-exact-layout-request.png') center/cover;left:-26px;bottom:-25px;opacity:.11;border-radius:50%}.detail-hero .tag{font-size:9px;background:#fff2;border:1px solid #fff2;padding:5px 8px;border-radius:99px}.detail-hero h2{font:700 23px "Noto Naskh Arabic";margin:10px 0 4px}.detail-hero p{font-size:11px;color:#e2efe9;margin:0 0 12px}.teacher-line{display:flex;gap:8px;align-items:center;font-size:11px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.detail-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.detail-box span{display:block;font-size:9px;color:var(--muted)}.detail-box b{display:block;font-size:12px;margin-top:4px}.member-row{display:flex;gap:0;padding:10px 0}.member-row .avatar{margin-left:-8px;border:2px solid #fff}.member-row span:last-child{margin-right:14px;font-size:11px;color:var(--muted);align-self:center}
+    .feedback-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:11px}.feedback-card .ayah-ref{display:inline-block;background:#fff2d3;color:#82601d;border-radius:99px;padding:5px 9px;font-size:10px;margin-bottom:9px}.feedback-card h3{font-size:14px;margin:0 0 5px}.feedback-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.correction-player{display:flex;gap:9px;align-items:center;background:#eef7f2;border-radius:14px;padding:10px;margin-top:10px}.setting-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:9px;cursor:pointer}.setting-row strong{display:block;font-size:13px}.setting-row small{color:var(--muted);font-size:10px}.setting-row .arrow{margin-right:auto}.toggle{width:38px;height:22px;border-radius:99px;background:#d9e3dc;position:relative}.toggle:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:2.5px;left:3px}.toggle.on{background:var(--green)}.toggle.on:after{left:18px}.faq{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}.faq button{border:0;background:#fff;width:100%;padding:14px;text-align:right;color:var(--ink);font-weight:600}.faq p{display:none;margin:0;padding:0 14px 14px;font-size:11px;color:var(--muted);line-height:1.8}.faq.open p{display:block}
+    .mushaf{background:#fff;border:1px solid #e2e0d4;border-radius:20px;padding:25px 20px;margin-top:20px;text-align:center;line-height:2.4;font-size:21px;box-shadow:inset 0 0 45px #d6c9a916,0 9px 25px #2c3f3408}.ayah{color:var(--gold)}.quran-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.quran-tools button{border:1px solid var(--line);background:white;border-radius:13px;padding:12px;color:var(--green2);font-size:12px}
+    .brand-lockup{display:flex;align-items:center;gap:9px}.brand-lockup .logo-mark{object-fit:contain;width:45px;height:45px;border-radius:14px}.brand-copy{display:grid;line-height:1.12}.brand-copy b{font:700 22px "Noto Naskh Arabic";color:var(--forest)}.brand-copy small{font:600 9px "Noto Naskh Arabic";color:var(--muted)}
+    .hero-art{position:absolute;left:20px;bottom:18px;width:82px;height:82px;opacity:.85}.hero-art .orbit{position:absolute;inset:0;border:1px solid #ffffff4a;border-radius:50%;animation:floatLight 4s ease-in-out infinite}.hero-art .orbit:before,.hero-art .orbit:after{content:"✦";position:absolute;color:#f5cf78;font-size:15px}.hero-art .orbit:before{top:-8px;right:12px}.hero-art .orbit:after{bottom:3px;left:-5px;animation:twinkle 1.8s ease-in-out infinite}.hero-book{position:absolute;inset:23px 19px 15px;transform:perspective(80px) rotateY(-8deg);border-radius:7px 14px 14px 7px;background:linear-gradient(90deg,#fff7da 49%,#e6f2ed 50%);box-shadow:0 8px 18px #003a2a38;animation:bookBreath 3s ease-in-out infinite}.hero-book:before{content:"﴾﴿";position:absolute;inset:6px;display:grid;place-items:center;font:700 17px "Noto Naskh Arabic";color:#0b5e48}.hero p,.hero h3{position:relative;z-index:1;max-width:255px}@keyframes floatLight{50%{transform:rotate(16deg) scale(1.08)}}@keyframes twinkle{50%{opacity:.35;transform:scale(.7)}}@keyframes bookBreath{50%{transform:perspective(80px) rotateY(5deg) translateY(-3px)}}
+    .teacher-symbol svg,.group-symbol svg{width:24px;height:24px}.teacher-symbol{background:linear-gradient(145deg,#dff4e9,#b9dfcf)!important;color:#08694e!important}.group-symbol{background:linear-gradient(145deg,#fff3cd,#f1d88d)!important;color:#8a6419!important}
+    .auth-card{min-height:620px;padding:48px 28px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 10%,#e9f6ef,transparent 36%),linear-gradient(#fffdf8,#f9f4e9)}.auth-logo{width:126px;height:126px;object-fit:contain;border-radius:30px;margin:0 auto 14px;box-shadow:0 18px 40px #164b3a2b}.auth-verse{font:700 25px "Noto Naskh Arabic";color:var(--forest);margin:0 0 24px}.auth-card .field{text-align:right;margin-bottom:11px}.auth-card input{width:100%;border:0;background:transparent;outline:0;margin-top:5px;color:var(--ink);font:inherit}.auth-tabs{display:flex;background:#eaf3ed;border-radius:15px;padding:4px;margin-bottom:18px}.auth-tabs button{flex:1;border:0;border-radius:12px;background:transparent;padding:10px;font:inherit;color:var(--muted)}.auth-tabs button.active{background:#fff;color:var(--green);box-shadow:0 4px 14px #153b2b12}.auth-note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:13px}.auth-error{min-height:22px;color:#a33a3a;font-size:11px}
+    .reciter-box{display:flex;gap:8px;align-items:center;margin:8px 0 0}.reciter-box select{flex:1;border:1px solid var(--line);border-radius:12px;padding:9px;background:white;font:inherit;color:var(--ink)}.reader-loading{padding:35px 12px;color:var(--muted);font:500 14px "IBM Plex Sans Arabic"}.source-credit{font-size:10px;color:var(--muted);line-height:1.8;text-align:right}.audio-indicator{display:block;margin-top:8px;color:var(--green);font-size:11px}
+    .page-turner{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0}.page-turner button{width:44px;height:38px;border:1px solid #d7dfd9;border-radius:12px;background:#fff;color:var(--green);font-size:20px}.page-turner span{min-width:118px;text-align:center;color:var(--muted);font-size:11px}.page-turner input{width:54px;border:1px solid var(--line);border-radius:10px;padding:7px;text-align:center}.guest-button{width:100%;margin-top:8px;border:1px solid #bcd8ca;background:#eff8f3;color:var(--green2);border-radius:15px;padding:13px;font-weight:700}.admin-shortcuts{display:flex;gap:8px;margin-bottom:14px}.admin-shortcuts a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:1px solid #dce8e1;border-radius:13px;background:#fff;padding:9px 6px;font-size:10px;color:var(--forest)}.admin-shortcuts svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+    body{background-size:180% 180%;animation:ambientCanvas 18s ease-in-out infinite}.stage{position:relative}.phone{transition:transform .45s ease,box-shadow .45s ease}.phone:hover{transform:translateY(-3px);box-shadow:0 46px 100px #173c2d50,0 0 0 2px #ffffff90 inset}.logo-mark,.intro-logo{animation:logoBreath 5s ease-in-out infinite}.hero{background-size:210% 210%;animation:heroFlow 10s ease-in-out infinite}.hero-art{filter:drop-shadow(0 10px 18px #002c1e40)}.hero-label{animation:softGlow 3.2s ease-in-out infinite}.journey .mini-card,.quick-card,.teacher,.group,.upcoming,.recitation-item{animation:riseIn .48s both cubic-bezier(.2,.8,.2,1)}.journey .mini-card:nth-child(2),.quick-card:nth-child(2){animation-delay:.08s}.quick-card,.teacher,.group,.upcoming,.recitation-item,.surah-row,.conversation,.setting-row{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}.quick-card:hover,.teacher.clickable:hover,.group.clickable:hover,.upcoming.clickable:hover,.conversation:hover,.setting-row:hover{transform:translateY(-3px);box-shadow:0 15px 34px #143d2e17}.quick-card:nth-of-type(1){animation-delay:.12s}.quick-card:nth-of-type(2){animation-delay:.19s}.teacher:nth-of-type(2){animation-delay:.24s}.teacher:nth-of-type(3){animation-delay:.3s}.nav{transition:background .25s ease,color .25s ease,transform .2s ease}.nav:active,.quick-card:active,.white-btn:active,.send:active,.mic:active{transform:scale(.96)}.nav.active svg{animation:navLift .42s cubic-bezier(.2,.9,.3,1.3)}.progress-ring{transition:transform .3s ease}.progress-card:hover .progress-ring,.journey:hover .progress-ring{transform:rotate(3deg) scale(1.04)}.mushaf{transition:opacity .18s ease,transform .24s ease}.mushaf.page-turning{opacity:.35;transform:perspective(700px) rotateY(-4deg) translateX(-5px)}.reader-nav button,.page-turner button,.font-controls button{transition:transform .18s ease,background .18s ease}.reader-nav button:hover,.page-turner button:hover,.font-controls button:hover{transform:translateY(-2px);background:#f0f8f4}.surah-row:hover .surah-arrow{animation:arrowNudge .8s ease-in-out infinite}.toast{animation:toastIn .22s ease}.audio-indicator:not(:empty){animation:audioPulse 1.8s ease-in-out infinite}.auth-logo{animation:logoArrival .7s cubic-bezier(.2,.85,.25,1.2),logoBreath 5s 1s ease-in-out infinite}
+    @keyframes ambientCanvas{0%,100%{background-position:0 40%}50%{background-position:100% 60%}}@keyframes heroFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes logoBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes softGlow{50%{box-shadow:0 0 0 5px #ffffff08}}@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes navLift{0%{transform:translateY(4px)}100%{transform:none}}@keyframes arrowNudge{50%{transform:translateX(-3px)}}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}}@keyframes audioPulse{50%{opacity:.55}}@keyframes logoArrival{from{opacity:0;transform:scale(.86) translateY(10px)}}
+    .toast{position:absolute;bottom:90px;left:20px;right:20px;background:#123e31f2;color:white;border:1px solid #ffffff1c;border-radius:15px;padding:14px 16px;text-align:center;font-size:13px;display:none;z-index:6;box-shadow:0 12px 28px #0003}
+    @media(max-width:780px){.stage{display:block}.intro{display:none}body{padding:0}.phone{border-radius:0;padding:0;width:100vw;height:100vh;box-shadow:none}.screen{border-radius:0}.notch{display:none}.phone:hover{transform:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
+  </style>
+  <style id="v2-refinement">
+    :root{--paper:#fbf8f0;--sand:#f3ead3;--ring:#0b7d5c33;--shadow-soft:0 14px 34px #143d2e14;--shadow-lift:0 22px 46px #143d2e24;--star:polygon(50% 0%,64.5% 14.9%,85.4% 14.6%,85.1% 35.5%,100% 50%,85.1% 64.5%,85.4% 85.4%,64.5% 85.1%,50% 100%,35.5% 85.1%,14.6% 85.4%,14.9% 64.5%,0% 50%,14.9% 35.5%,14.6% 14.6%,35.5% 14.9%)}
+    .screen{background:radial-gradient(120% 55% at 50% -8%,#e4f3ea 0,transparent 62%),radial-gradient(80% 40% at 100% 100%,#f6e8c4 0,transparent 70%),var(--paper)}
+    .page{padding-bottom:118px}
+    .v2-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0d3f32,#0b7d5c);color:#fff;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700;box-shadow:0 10px 24px #0d3f3238}
+    .compare-link{display:inline-flex;margin-top:14px;color:var(--green2);font-weight:700;font-size:13px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:3px}
+    .top{margin-bottom:18px}.brand-copy b{background:linear-gradient(120deg,var(--forest),#0b7d5c 60%,#b58621);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .bell,.profile{transition:transform .2s ease,box-shadow .2s ease}.bell:hover,.profile:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .greet{margin-bottom:14px}.greet small{display:flex;align-items:center;gap:6px;color:#a77b22;font-weight:600;font-size:11px;margin-bottom:6px}.greet small:before{content:"";width:18px;height:2px;border-radius:2px;background:var(--gold)}.greet h2{font:700 26px "Noto Naskh Arabic";letter-spacing:0;margin:0 0 3px}.greet h2 span{color:var(--green)}
+    .noor{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px 18px;margin:14px 0 14px;color:#fff;background:radial-gradient(90% 90% at 12% 0%,#0f9a73 0,transparent 55%),linear-gradient(140deg,#052f24,#087655 72%,#0b8b64);box-shadow:0 24px 46px #07554133;isolation:isolate}
+    .noor:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,#ffffff14 48%,transparent 62%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
+    .noor-star{position:absolute;z-index:-1;left:-62px;top:-58px;width:210px;height:210px;opacity:.5;animation:starSpin 70s linear infinite}.noor-star.inner{left:-34px;top:-30px;width:154px;height:154px;opacity:.38;animation-duration:46s;animation-direction:reverse}
+    .noor .hero-label{background:#ffffff1c;margin-bottom:12px}.noor .ayah-text{font:700 25px/1.85 "Noto Naskh Arabic";margin:2px 0 4px;text-shadow:0 2px 18px #00000030}.noor .ayah-ref{font-size:11px;color:#f5dd9d;display:flex;align-items:center;gap:7px;margin-bottom:16px}.noor .ayah-ref:before{content:"﴿";font-size:15px}.noor .ayah-ref:after{content:"﴾";font-size:15px}
+    .noor-actions{display:flex;gap:9px;align-items:center}.noor .white-btn{padding:11px 16px;font-size:13px;transition:transform .2s ease,box-shadow .2s ease}.noor .white-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px #001f1644}.ghost-btn{border:1px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:15px;padding:11px 15px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:background .2s ease,transform .2s ease}.ghost-btn:hover{background:#ffffff26;transform:translateY(-2px)}
+    .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;margin-right:auto}.eq i{display:block;width:3px;height:100%;border-radius:3px;background:#f5cf78;transform-origin:bottom;transform:scaleY(.25);transition:transform .2s}.noor.playing .eq i{animation:eqBar .9s ease-in-out infinite}.eq i:nth-child(2){animation-delay:.15s!important}.eq i:nth-child(3){animation-delay:.3s!important}.eq i:nth-child(4){animation-delay:.45s!important}
+    .streak{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:#ffffffd9;border:1px solid #fff;border-radius:24px;padding:14px 15px;box-shadow:var(--shadow-soft);backdrop-filter:blur(10px);margin-bottom:14px}
+    .streak .progress-ring{width:66px;height:66px;position:relative}.streak .progress-ring:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px dashed #d4a33e88;animation:starSpin 24s linear infinite}
+    .streak strong{display:block;font-size:14px}.streak small{color:var(--muted);font-size:10.5px}.week-dots{display:flex;gap:6px;margin-top:9px}.week-dots span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:700;background:#eef3ef;color:#94a39b;border:1px solid #e3ebe5}.week-dots span.done{background:linear-gradient(145deg,#0b8b64,#075541);border-color:transparent;color:#fff;animation:dotPop .5s both cubic-bezier(.2,.9,.3,1.4)}.week-dots span.today{background:#fff;border:2px solid var(--gold);color:#8b651a;box-shadow:0 0 0 4px #d4a33e22;animation:todayPulse 2.4s ease-in-out infinite}
+    .week-dots span:nth-child(2){animation-delay:.06s}.week-dots span:nth-child(3){animation-delay:.12s}.week-dots span:nth-child(4){animation-delay:.18s}
+    .quick{grid-template-columns:repeat(2,1fr);gap:10px}.quick-card{position:relative;overflow:hidden;border-radius:24px;padding:15px 14px 14px;background:#ffffffe6;border:1px solid #fff;box-shadow:var(--shadow-soft)}.quick-card:after{content:"";position:absolute;width:86px;height:86px;left:-26px;bottom:-30px;background:currentColor;opacity:.06;clip-path:var(--star);transition:transform .6s ease,opacity .3s}.quick-card:hover:after{transform:rotate(45deg) scale(1.25);opacity:.1}.quick-card:hover{box-shadow:var(--shadow-lift)}
+    .quick-card .icon{width:46px;height:46px;border-radius:15px;margin-bottom:10px;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}.quick-card:hover .icon{transform:rotate(-8deg) scale(1.08)}.quick-card.rec{color:#a77b22}.quick-card.rec .icon{background:linear-gradient(145deg,#fff3cd,#f1d88d);color:#8a6419}.quick-card.mush{color:#0b7d5c}.quick-card.mush .icon{background:linear-gradient(145deg,#e1f4ea,#bfe3d1);color:#07694e}.quick-card strong{color:var(--ink)}.quick-card span{color:var(--muted)}
+    .section-title{margin:22px 2px 10px}.section-title h3{font:700 19px "Noto Naskh Arabic";display:flex;align-items:center;gap:8px}.section-title h3:before{content:"";width:9px;height:9px;background:var(--gold);clip-path:var(--star);flex:none}
+    .teacher,.upcoming,.group,.recitation-item,.conversation,.setting-row,.mini-card{border-color:#fff;background:#ffffffe8;box-shadow:var(--shadow-soft)}
+    .teacher .avatar.teacher-photo{position:relative;border-radius:50%}.teacher .avatar.teacher-photo:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #19a56d;opacity:.7;animation:liveRing 2s ease-out infinite}
+    .status{display:inline-flex;align-items:center;gap:4px}
+    .nav-fab-hidden{display:none!important}
+    nav{left:14px;right:14px;bottom:14px;width:auto;height:70px;border-radius:28px;border:1px solid #ffffff;background:#ffffffe6;box-shadow:0 18px 44px #123d2e2e,0 0 0 1px #0b7d5c12;padding:8px 10px;backdrop-filter:blur(20px)}
+    .nav{position:relative;min-width:52px;font-size:9.5px;font-weight:600;color:#7f8d86}.nav.active{background:none;box-shadow:none;color:var(--green)}.nav.active:before{content:"";position:absolute;top:-9px;width:22px;height:4px;border-radius:0 0 6px 6px;background:var(--gold);animation:tabIn .3s cubic-bezier(.2,.9,.3,1.3)}.nav.active svg{transform:translateY(-1px) scale(1.12)}
+    .nav.mic-nav{width:62px;height:62px;min-width:62px;margin-top:-34px;border-radius:50%;padding:0;color:#fff;background:linear-gradient(145deg,#0fa07a,#065241);box-shadow:0 14px 28px #07554150,0 0 0 6px var(--paper);font-size:0;display:grid;place-items:center}.nav.mic-nav svg{width:26px;height:26px;stroke-width:2}.nav.mic-nav:before,.nav.mic-nav:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #0b8b6466;animation:micRing 2.8s ease-out infinite;top:0;width:auto;height:auto;background:none}.nav.mic-nav:after{animation-delay:1.4s}.nav.mic-nav.active{background:linear-gradient(145deg,#e0b251,#b78324);color:#fff}.nav.mic-nav.active svg{transform:none}
+    .toast{bottom:100px}
+    .surah-row{border-color:#fff;background:#ffffffe8;box-shadow:0 8px 20px #143d2e0d;border-radius:19px}.surah-row:hover{box-shadow:var(--shadow-soft);border-color:#fff}.surah-number{width:42px;height:42px;border-radius:0;clip-path:var(--star);background:linear-gradient(145deg,#0b8b64,#075541);color:#fff;font-size:11.5px}.surah-row strong{font-size:18px}
+    .search{border-color:#fff;box-shadow:var(--shadow-soft);background:#ffffffee}.chip.active,.subnav button.active{background:linear-gradient(135deg,#0d3f32,#0b7d5c);box-shadow:0 8px 18px #0d3f3233}.chip,.subnav button{transition:transform .2s ease,background .2s ease}.chip:hover,.subnav button:hover{transform:translateY(-1px)}
+    .mushaf{position:relative;border:0;border-radius:26px;background:radial-gradient(100% 80% at 50% 0,#fffdf6,#fbf4df);box-shadow:var(--shadow-soft);padding:30px 22px}.mushaf:before{content:"";position:absolute;inset:8px;border-radius:19px;border:1.5px solid #d4a33e77;pointer-events:none}.mushaf:after{content:"";position:absolute;inset:13px;border-radius:15px;border:1px solid #d4a33e33;pointer-events:none}
+    .mushaf.interactive .surah-title{display:block;font-size:19px;padding:6px 0 10px;margin-bottom:12px;border-bottom:1px solid #d4a33e44;background:linear-gradient(90deg,transparent,#d4a33e18,transparent)}
+    .ayah{display:inline-grid;place-items:center;min-width:25px;height:25px;margin:0 2px;border-radius:50%;border:1.5px solid #d4a33e;color:#946d1c;font:700 11px "IBM Plex Sans Arabic";line-height:1;vertical-align:middle;background:#fffaf0}
+    .selectable-ayah{transition:background .25s ease,box-shadow .25s ease}.reader-toolbar{background:#ffffffeb;padding:8px;border-radius:20px;box-shadow:var(--shadow-soft);margin-bottom:6px}.reader-toolbar button{border-color:transparent;background:#f1f6f3}.reader-toolbar button.primary{background:linear-gradient(135deg,#0d3f32,#0b7d5c)}
+    .record-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#e2f4ea,#fbfdfb 68%)}.record-card:before{content:"";position:absolute;width:340px;height:340px;clip-path:var(--star);background:#0b7d5c0d;animation:starSpin 60s linear infinite}.record-card>*{position:relative}.mic{background:linear-gradient(145deg,#0fa07a,#065241);transition:transform .25s ease,box-shadow .25s ease}.mic:hover{transform:scale(1.05)}.record-card.live .mic{background:linear-gradient(145deg,#c44848,#8f2b2b)!important;box-shadow:0 0 0 12px #c4484826,0 0 0 26px #c4484812;animation:recBeat 1.2s ease-in-out infinite}.record-card.live .wave{color:#c44848}
+    .auth-card{background:radial-gradient(circle at 50% 8%,#e4f4ec,transparent 40%),radial-gradient(circle at 100% 100%,#f6e8c4,transparent 45%),var(--paper)}.auth-logo{border-radius:34px;box-shadow:0 20px 46px #164b3a33,0 0 0 8px #ffffffa0}.send{box-shadow:0 12px 24px #0d705430;transition:transform .2s ease,box-shadow .2s ease}.send:hover{transform:translateY(-2px);box-shadow:0 16px 30px #0d705440}
+    .hero:before{background:none}
+    @keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}@keyframes starSpin{to{rotate:360deg}}@keyframes eqBar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}@keyframes dotPop{from{opacity:0;transform:scale(.4)}}@keyframes todayPulse{50%{box-shadow:0 0 0 7px #d4a33e10}}@keyframes liveRing{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.28);opacity:0}}@keyframes tabIn{from{transform:scaleX(.2);opacity:0}}@keyframes micRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}@keyframes recBeat{50%{transform:scale(1.05)}}
+    @media(max-width:780px){nav{left:10px;right:10px;bottom:10px}}
+    @media(prefers-reduced-motion:reduce){.noor-star,.noor:before,.record-card:before,.streak .progress-ring:before{animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="intro">
+      <span class="v2-badge">✦ مقترح التصميم المحسّن • النسخة الثانية</span>
+      <img class="intro-logo" src="../retl-exact-layout-request.png" alt="شعار رِتل" style="margin-top:22px">
+      <h1>رِتــل</h1>
+      <p>تحسين لنفس الهوية الحالية: آية اليوم بحركة هادئة، تتبع الورد الأسبوعي، شريط تنقل عائم بزر تسميع مركزي، ومصحف بإطار مزخرف وعلامات آيات.</p>
+      <p>التصميم الحالي لم يتغير، وهذا المقترح ملف مستقل للمقارنة.</p>
+      <a class="compare-link" href="index.html">عرض التصميم الحالي ←</a>
+    </section>
+    <section class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <main id="auth" class="page">
+          <div class="auth-card">
+            <img class="auth-logo" src="../retl-exact-layout-request.png" alt="شعار رِتل">
+            <p class="auth-verse">رَتِّلِ الْقُرْآنَ تَرْتِيلًا</p>
+            <div class="auth-tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">تسجيل الدخول</button><button id="registerTab" onclick="setAuthMode('register')">حساب جديد</button></div>
+            <label class="field">الاسم<input id="authName" autocomplete="name" placeholder="يظهر بعد التسجيل فقط"></label>
+            <label class="field">رقم الهاتف<input id="authPhone" dir="ltr" autocomplete="tel" inputmode="tel" placeholder="+201000000000"></label>
+            <label class="field">كلمة المرور<input id="authPassword" autocomplete="current-password" type="password" placeholder="8 أحرف على الأقل"></label>
+            <p class="auth-error" id="authError"></p>
+            <button class="send" id="authSubmit" onclick="submitAuth()">دخول إلى رِتل</button>
+            <button class="guest-button" onclick="enterAsGuest()">الدخول كضيف واستكشاف التجربة</button>
+            <p class="auth-note">حساب المعاينة محفوظ مشفرًا داخل هذا المتصفح فقط. النسخة المتكاملة في Codespaces تستخدم قاعدة البيانات والجلسات الحقيقية.</p>
+          </div>
+        </main>
+        <main id="home" class="page hidden">
+          <div class="top">
+            <div class="brand-lockup"><img class="logo-mark" src="../retl-exact-layout-request.png" alt=""><span class="brand-copy"><b>رِتــل</b><small>رَتِّلِ الْقُرْآنَ تَرْتِيلًا</small></span></div>
+            <div class="profile-wrap">
+              <button class="bell" onclick="show('messages')" aria-label="الرسائل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.2 9.2 0 0 1-4-.9L3 21l1.8-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="badge-dot"></span></button>
+              <button class="bell" onclick="show('notifications')" aria-label="الإشعارات"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="badge-dot"></span></button>
+              <button class="profile" style="border:0" onclick="show('profile')">م</button>
+            </div>
+          </div>
+          <div class="greet"><small id="hijriDate">اليوم</small><h2>السلام عليكم، <span>محمد</span></h2><p style="margin:0;color:var(--muted);font-size:13px">وفقك الله في رحلتك مع القرآن</p></div>
+          <div class="admin-shortcuts"><a href="teacher-dashboard.html" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16M8 9h12"/></svg>مساحة المقرئ</a><a href="admin-dashboard.html" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>لوحة الإدارة</a></div>
+          <section class="noor" id="noorCard">
+            <svg class="noor-star" viewBox="0 0 100 100" fill="none" stroke="#f5cf78" stroke-width=".7" aria-hidden="true"><rect x="16" y="16" width="68" height="68"/><rect x="16" y="16" width="68" height="68" transform="rotate(45 50 50)"/></svg>
+            <svg class="noor-star inner" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width=".7" aria-hidden="true"><rect x="16" y="16" width="68" height="68"/><rect x="16" y="16" width="68" height="68" transform="rotate(45 50 50)"/></svg>
+            <div class="hero-label">✦ آية اليوم</div>
+            <p class="ayah-text">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</p>
+            <div class="ayah-ref">سورة البقرة • ١٥٢</div>
+            <div class="noor-actions"><button class="white-btn" id="dailyPlay" onclick="playDailyAyah()">▶ استمع</button><button class="ghost-btn" onclick="show('record')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>سمّع الآن</button><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          </section>
+          <section class="streak">
+            <div class="progress-ring"></div>
+            <div><strong>ورد هذا الأسبوع • ٣ من ٥ أيام</strong><small>واصل يومك اليوم ليكتمل الهدف ✦</small><div class="week-dots" id="weekDots"></div></div>
+          </section>
+          <div class="quick">
+            <button class="quick-card rec" onclick="show('record')"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></div><strong>تسميع جديد</strong><span>سجّل تلاوتك ليصححها مقرئ معتمد</span></button>
+            <button class="quick-card mush" onclick="show('quran')"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5c3-1 6-.5 9 2v14c-3-2.5-6-3-9-2zM21 5c-3-1-6-.5-9 2v14c3-2.5 6-3 9-2z"/></svg></div><strong>المصحف</strong><span>٦٠٤ صفحات، قراء متعددون، تلاوة آية بآية</span></button>
+            <button class="quick-card mush" onclick="show('teachers')"><div class="icon teacher-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4.5 12 2l8 2.5v9c0 4-3.5 6.6-8 8.5-4.5-1.9-8-4.5-8-8.5z"/><path d="m8 9 4 2.2L16 9M8 13l4 2.2 4-2.2"/></svg></div><strong>المقرئون</strong><span>تصحيح فردي وعناية بمواضع الخطأ</span></button>
+            <button class="quick-card rec" onclick="show('groups')"><div class="icon group-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="10" r="2"/><circle cx="15.5" cy="10" r="2"/><path d="M4.8 17c1-2.2 2.4-3.2 3.7-3.2M19.2 17c-1-2.2-2.4-3.2-3.7-3.2M10 18h4"/></svg></div><strong>حلقات التجويد</strong><span>مجتمع أسبوعي بصوت مباشر وروح جماعية</span></button>
+          </div>
+          <div class="section-title"><h3>مقرئون متاحون الآن</h3><button onclick="show('teachers')">عرض الكل</button></div>
+          <div class="teacher clickable" onclick="show('teacher')"><div class="avatar teacher-photo">ع</div><div><strong>الشيخ عبدالله أحمد</strong><small>حفص عن عاصم • تسميع</small></div><span class="status"><span class="live-dot"></span>متاح الآن</span></div>
+          <div class="teacher clickable" onclick="show('teacher')"><div class="avatar">م</div><div><strong>الشيخ محمد عبدالعليم</strong><small>التجويد • تصحيح فردي</small></div><span class="status soon">موعد ٧:٣٠</span></div>
+          <div class="section-title"><h3>حلقتك القادمة</h3><button onclick="show('group-detail')">التفاصيل</button></div>
+          <div class="upcoming clickable" onclick="show('group-detail')"><div class="date-tile">الثلاثاء<b>١٥</b></div><div><strong>حلقة أحكام النون الساكنة</strong><small>٨:٠٠ مساءً • صوت مباشر فقط</small></div><span class="arrow">‹</span></div>
+        </main>
+        <main id="teachers" class="page hidden">
+          <div class="head"><button class="back" onclick="show('home')">›</button><h2>المقرئون المعتمدون</h2></div>
+          <input class="search" placeholder="ابحث باسم المقرئ أو الرواية">
+          <div class="filter-row"><button class="chip active">متاح الآن</button><button class="chip">تسميع</button><button class="chip">تجويد فردي</button><button class="chip">مواعيد قادمة</button></div>
+          <div class="teacher clickable" onclick="show('teacher')"><div class="avatar teacher-photo">ع</div><div><strong>الشيخ عبدالله أحمد</strong><small>حفص عن عاصم</small><small>آخر ظهور: الآن</small></div><span class="status"><span class="live-dot"></span>متاح الآن</span></div>
+          <div class="teacher clickable" onclick="show('teacher')"><div class="avatar">م</div><div><strong>الشيخ محمد عبدالعليم</strong><small>حفظ وتجويد • خبرة ١٢ سنة</small><small>آخر ظهور: منذ ٨ دقائق</small></div><span class="status soon">٧:٣٠ م</span></div>
+          <div class="teacher clickable" onclick="show('teacher')"><div class="avatar">ي</div><div><strong>الشيخ يوسف محمود</strong><small>ورش وحفص</small><small>آخر ظهور: أمس</small></div><span class="status soon">قبول تسجيلات</span></div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7">تظهر هنا فقط المقرئين المعتمدين من القسم نفسه. لا يمكن تغيير القسم ذاتيًا.</p>
+        </main>
+        <main id="record" class="page hidden">
+          <div class="head"><button class="back" onclick="show('home')">›</button><h2>تسميع جديد</h2></div>
+          <div class="selects"><div class="field">السورة<br><strong>سورة الملك</strong></div><div class="field">المقرئ<br><strong>الشيخ عبدالله</strong></div><div class="field">من آية <strong>١</strong></div><div class="field">إلى آية <strong>١٠</strong></div></div>
+          <div class="record-card"><button class="mic" onclick="toggleRecord(this)">🎙</button><div class="wave" id="wave">▁ ▃ ▂</div><strong id="recordText">اضغط لبدء التسجيل</strong><small style="color:var(--muted)">التسجيل خاص بينك وبين المقرئ</small></div>
+          <button class="send" onclick="submitPrototypeRecitation()">معاينة ثم إرسال</button>
+        </main>
+        <main id="groups" class="page hidden">
+          <div class="head"><button class="back" onclick="show('home')">›</button><h2>حلقات التجويد</h2></div>
+          <input class="search" placeholder="ابحث عن حلقة أو مستوى">
+          <div class="group clickable"><div class="group-top"><div><h3>أحكام النون الساكنة</h3><p>الشيخ عبدالله أحمد</p></div><span class="status">مبتدئ</span></div><p>كل ثلاثاء • ٨:٠٠ مساءً • صوت مباشر</p><div class="bar"><div style="width:72%"></div></div><small class="muted">١٨ من ٢٥ مقعدًا</small><button class="send" onclick="show('group-detail')">عرض الحلقة</button></div>
+          <div class="group"><div class="group-top"><div><h3>مخارج الحروف</h3><p>الشيخ محمد عبدالعليم</p></div><span class="status soon">متوسط</span></div><p>كل خميس • ٦:٣٠ مساءً • صوت مباشر</p><div class="bar"><div style="width:45%"></div></div><small class="muted">٩ من ٢٠ مقعدًا</small><button class="send" onclick="selectGroup('مخارج الحروف','الشيخ محمد عبدالعليم','كل خميس','٦:٣٠ مساءً','٩','٢٠')">عرض الحلقة</button></div>
+        </main>
+        <main id="quran" class="page hidden">
+          <div class="head"><button class="back" onclick="show('home')">›</button><h2>المصحف</h2></div>
+          <div class="admin-shortcuts"><a href="teacher-dashboard.html" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16M8 9h12"/></svg>لوحة المقرئ</a><a href="admin-dashboard.html" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>لوحة الإدارة</a></div>
+          <div class="quran-head"><input id="surahSearch" class="search" placeholder="ابحث باسم السورة أو رقمها" oninput="renderSurahs()"><button onclick="openQuranReader(savedSurah)" title="آخر موضع">↶</button></div>
+          <div class="subnav"><button class="active">فهرس السور</button><button onclick="openQuranReader(savedSurah)">آخر قراءة</button><button onclick="openQuranReader(36)">الورد</button></div>
+          <div id="surahList" class="surah-list"></div>
+        </main>
+        <main id="quran-reader" class="page hidden">
+          <div class="head"><button class="back" onclick="show('quran')">›</button><h2 id="readerSurahName">سورة الملك</h2><div class="font-controls"><button onclick="changeFont(-2)">−</button><button onclick="changeFont(2)">+</button></div></div>
+          <div class="page-turner"><button onclick="turnPage(-1)" aria-label="الصفحة السابقة">‹</button><span>صفحة المصحف</span><input id="pageNumber" type="number" min="1" max="604" value="562" onchange="openMushafPage(Number(this.value))"><button onclick="turnPage(1)" aria-label="الصفحة التالية">›</button></div>
+          <div class="reader-nav"><button onclick="prevAyah()">‹</button><span id="readerMeta">الآية ١ • صفحة ٥٦٢</span><button onclick="nextAyah()">›</button></div>
+          <div class="reciter-box"><span>القارئ</span><select id="reciterSelect"><option value="Alafasy_128kbps">مشاري العفاسي</option><option value="Husary_128kbps">محمود خليل الحصري</option><option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي</option><option value="Abdul_Basit_Murattal_192kbps">عبدالباسط عبدالصمد</option><option value="Ghamadi_40kbps">سعد الغامدي</option></select></div>
+          <article class="mushaf interactive" id="quranText">
+            <span class="surah-title">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+            <div id="ayahsContainer"></div>
+          </article>
+          <div class="reader-toolbar">
+            <button onclick="toggleAyahSelection()">تحديد آيات</button>
+            <button onclick="togglePlayback()" id="playQuran">▶ استماع</button>
+            <button onclick="saveQuranPosition()">حفظ الموضع</button>
+            <button class="primary" onclick="sendSelectedToRecitation()">سَمِّع</button>
+          </div>
+          <audio id="quranAudio" preload="none"></audio>
+          <span id="audioIndicator" class="audio-indicator"></span>
+          <p class="source-credit">النص العثماني: Quran JSON / Tanzil (CC BY 3.0) — <a href="https://github.com/risan/quran-json" target="_blank" rel="noreferrer">GitHub</a> • بيانات الصفحات من AlQuran Cloud • الصوت آيةً بآية من EveryAyah • لا يُعدّل التطبيق النص.</p>
+        </main>
+        <main id="group-detail" class="page hidden">
+          <div class="head"><button class="back" onclick="show('groups')">›</button><h2>تفاصيل الحلقة</h2></div>
+          <div class="detail-hero"><span class="tag">مجانية • صوت مباشر فقط</span><h2 id="groupDetailTitle">أحكام النون الساكنة</h2><p id="groupDetailSubtitle">تعلم الإظهار والإدغام والإقلاب والإخفاء بتطبيق عملي.</p><div class="teacher-line"><div class="avatar teacher-photo" style="width:30px;height:30px;border-radius:10px">ع</div><span id="groupTeacher">الشيخ عبدالله أحمد • معتمد</span></div></div>
+          <div class="detail-grid"><div class="detail-box"><span>الموعد الأسبوعي</span><b id="groupDay">كل ثلاثاء</b></div><div class="detail-box"><span>التوقيت</span><b id="groupTime">٨:٠٠ مساءً</b></div><div class="detail-box"><span>المستوى</span><b>مبتدئ إلى متوسط</b></div><div class="detail-box"><span>مدة الجلسة</span><b>٤٥ دقيقة</b></div></div>
+          <div class="member-row"><div class="avatar">م</div><div class="avatar">ع</div><div class="avatar">س</div><div class="avatar">أ</div><span><b id="groupMemberCount">١٨</b> مشاركًا من <b id="groupCapacity">٢٥</b></span></div>
+          <button class="send" id="joinGroupButton" onclick="joinGroup()">الانضمام للحلقة مجانًا</button>
+          <div class="section-title"><h3>الجلسات القادمة</h3><button onclick="show('appointments')">كل مواعيدي</button></div>
+          <div class="appointment"><div class="appointment-time"><small>الثلاثاء</small><b>١٥</b></div><div class="appointment-body"><strong>درس الإظهار الحلقي</strong><small>٨:٠٠ مساءً • صوت مباشر</small><div class="appointment-actions"><button onclick="toast('ستفتح غرفة الصوت قبل الجلسة بعشر دقائق')">الدخول للجلسة</button></div></div></div>
+          <div class="notice" style="margin-top:12px;font-size:10px">لا يتم تسجيل جلسات المجموعات. تسميعك الخاص داخل الحلقة لا يراه غيرك والمقرئ.</div>
+        </main>
+        <main id="messages" class="page hidden">
+          <div class="head"><h2>الرسائل</h2><button class="back" onclick="show('teachers')" title="مقرئ جديد">+</button></div>
+          <input class="search" placeholder="ابحث في محادثاتك">
+          <div class="message-list">
+            <article class="conversation" onclick="show('chat')"><div class="avatar teacher-photo">ع</div><div class="body"><strong>الشيخ عبدالله أحمد <time>الآن</time></strong><p>بارك الله فيك، تصحيح الآية الثامنة جاهز…</p></div><span class="unread">٢</span></article>
+            <article class="conversation" onclick="show('chat')"><div class="avatar">م</div><div class="body"><strong>الشيخ محمد عبدالعليم <time>أمس</time></strong><p>موعد الحلقة القادمة الخميس بإذن الله</p></div></article>
+            <article class="conversation" onclick="show('chat')"><div class="avatar">ي</div><div class="body"><strong>الشيخ يوسف محمود <time>الأحد</time></strong><p>أحسنت، يمكننا الانتقال للمقطع التالي</p></div></article>
+          </div>
+        </main>
+        <main id="chat" class="page hidden">
+          <div class="chat-header"><button class="back" onclick="show('messages')">‹</button><div class="avatar teacher-photo">ع</div><div class="body"><strong>الشيخ عبدالله أحمد</strong><small><span class="live-dot"></span>متاح الآن</small></div><button class="icon-button" onclick="toast('بدء جلسة صوتية بعد موافقة الشيخ')"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.6 2.1l-1.3 1a16 16 0 0 0 5.4 5.4l1-1.3a2 2 0 0 1 2.1-.6l3 .7a2 2 0 0 1 1.7 2z"/></svg></button></div>
+          <div class="chat-area">
+            <div class="bubble out">السلام عليكم يا شيخ، أرسلت تسميع سورة الملك من الآية ١ إلى ١٠.</div>
+            <div class="bubble in">وعليكم السلام ورحمة الله. وصلني تسميعك، سأراجعه وأرسل لك الملاحظات بإذن الله.</div>
+            <div class="bubble in"><div class="audio-bubble"><button class="play" onclick="toast('تشغيل الرد الصوتي')">▶</button><div class="chat-audio-wave"></div><small>٠:٢٨</small></div></div>
+            <div class="bubble out">بارك الله فيكم، جزاكم الله خيرًا.</div>
+          </div>
+          <div class="chat-compose"><input placeholder="اكتب رسالة قصيرة…"><button onclick="toast('تم إرسال الرسالة')">➤</button></div>
+        </main>
+        <main id="recitations" class="page hidden">
+          <div class="head"><h2>تسميعاتي</h2></div>
+          <div class="subnav"><button class="active">الكل</button><button>قيد المراجعة</button><button>تم التصحيح</button></div>
+          <button class="send" style="margin:0 0 16px" onclick="show('record')">+ تسميع جديد</button>
+          <article class="recitation-item"><div class="recitation-top"><strong>سورة الملك • الآيات ١–١٠</strong><span class="state-pill reviewed">تم التصحيح</span></div><p>إلى الشيخ عبدالله أحمد • اليوم ٣:٢٠ م</p><div class="recitation-meta"><button class="play" onclick="toast('تشغيل التسميع')">▶</button><div class="mini-wave"><i style="height:8px"></i><i style="height:17px"></i><i style="height:12px"></i><i style="height:23px"></i><i style="height:10px"></i><i style="height:19px"></i><i style="height:8px"></i><i style="height:15px"></i><i style="height:22px"></i><i style="height:11px"></i></div><button class="chip" onclick="show('correction')">الملاحظات ٣</button></div></article>
+          <article class="recitation-item"><div class="recitation-top"><strong>سورة يس • الآيات ١–١٨</strong><span class="state-pill">قيد المراجعة</span></div><p>إلى الشيخ محمد عبدالعليم • أمس</p><div class="recitation-meta"><button class="play">▶</button><div class="mini-wave"><i style="height:13px"></i><i style="height:23px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:7px"></i></div><small>١:٤٢</small></div></article>
+          <article class="recitation-item"><div class="recitation-top"><strong>سورة الرحمن • الآيات ١–١٥</strong><span class="state-pill reviewed">ممتاز</span></div><p>إلى الشيخ يوسف محمود • منذ ٣ أيام</p><div class="recitation-meta"><button class="play">▶</button><div class="mini-wave"><i style="height:9px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:13px"></i><i style="height:19px"></i></div><button class="chip">عرض التقييم</button></div></article>
+        </main>
+        <main id="notifications" class="page hidden">
+          <div class="head"><button class="back" onclick="show('home')">›</button><h2>الإشعارات</h2></div>
+          <div class="message-list">
+            <article class="conversation" onclick="show('chat')"><div class="avatar">✓</div><div class="body"><strong>تصحيح جديد لتسميعك <time>الآن</time></strong><p>أرسل الشيخ عبدالله ملاحظاته على سورة الملك</p></div><span class="unread">١</span></article>
+            <article class="conversation" onclick="show('groups')"><div class="avatar">◷</div><div class="body"><strong>حلقتك بعد ساعتين <time>١٠ ص</time></strong><p>حلقة أحكام النون الساكنة تبدأ الساعة الثامنة</p></div></article>
+            <article class="conversation"><div class="avatar">✦</div><div class="body"><strong>أحسنت، اكتمل هدفك الأسبوعي <time>أمس</time></strong><p>أنجزت ٥ أيام من وردك المتتالي</p></div></article>
+          </div>
+        </main>
+        <main id="teacher" class="page hidden">
+          <div class="head"><button class="back" onclick="show('teachers')">›</button><h2>ملف المقرئ</h2></div>
+          <div class="teacher-hero"><div class="avatar teacher-photo">ع</div><h2>الشيخ عبدالله أحمد</h2><p>معتمد من إدارة رِتل ✓ • آخر ظهور الآن</p><span class="status" style="display:inline-block"><span class="live-dot"></span>متاح للتسميع</span></div>
+          <p style="font-size:12px;line-height:1.8;color:var(--muted)">قارئ ومعلم للقرآن منذ ١٤ عامًا، حاصل على إجازة في رواية حفص عن عاصم، ومتخصص في تصحيح التلاوة ومخارج الحروف.</p>
+          <div class="service-grid"><div class="service"><b>التسميع الفردي</b><small>متاح الآن</small></div><div class="service"><b>التجويد الفردي</b><small>مواعيد غدًا</small></div></div>
+          <div class="profile-action"><button onclick="show('record')">إرسال تسميع</button><button class="alt" onclick="show('chat')">مراسلة الشيخ</button></div>
+          <div class="section-title"><h3>المواعيد المتاحة</h3><button>هذا الأسبوع</button></div>
+          <div class="upcoming" onclick="show('booking')"><div class="date-tile">الإثنين<b>١٤</b></div><div><strong>جلسة تسميع فردية</strong><small>٦:٣٠ مساءً • ٣٠ دقيقة</small></div><span class="arrow">‹</span></div>
+        </main>
+        <main id="profile" class="page hidden">
+          <div class="head"><button class="back" onclick="show('home')">›</button><h2>ملفي الشخصي</h2></div>
+          <div class="teacher-hero">
+            <div class="avatar teacher-photo">م</div>
+            <h2>محمد أحمد</h2>
+            <p>قسم الرجال • عضو منذ ديسمبر ٢٠٢٦</p>
+          </div>
+          <div class="message-list">
+            <article class="conversation" onclick="show('recitations')"><div class="avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></div><div class="body"><strong>تسميعاتي</strong><p>٣ تسميعات • مراجعة جديدة جاهزة</p></div><span class="arrow">‹</span></article>
+            <article class="conversation" onclick="show('appointments')"><div class="avatar">◷</div><div class="body"><strong>مواعيدي</strong><p>حلقة غدًا • موعد فردي الأحد القادم</p></div><span class="arrow">‹</span></article>
+            <article class="conversation" onclick="show('settings')"><div class="avatar">⚙</div><div class="body"><strong>إعدادات الحساب</strong><p>البيانات والإشعارات والخصوصية</p></div><span class="arrow">‹</span></article>
+            <article class="conversation" onclick="show('help')"><div class="avatar">؟</div><div class="body"><strong>المساعدة والدعم</strong><p>الأسئلة الشائعة والتواصل مع الإدارة</p></div><span class="arrow">‹</span></article>
+          </div>
+        </main>
+        <main id="appointments" class="page hidden">
+          <div class="head"><button class="back" onclick="show('profile')">›</button><h2>مواعيدي</h2></div>
+          <div class="calendar"><div class="calendar-head"><button>‹</button><strong>ديسمبر ٢٠٢٦</strong><button>›</button></div><div class="week"><div class="day">سبت<b>١٢</b></div><div class="day">أحد<b>١٣</b></div><div class="day active">اثنين<b>١٤</b></div><div class="day">ثلاثاء<b>١٥</b></div><div class="day">أربعاء<b>١٦</b></div><div class="day">خميس<b>١٧</b></div><div class="day">جمعة<b>١٨</b></div></div></div>
+          <div class="subnav"><button class="active">القادمة</button><button>السابقة</button><button>الملغاة</button></div>
+          <div class="appointment"><div class="appointment-time"><small>الاثنين</small><b>٦:٣٠</b><small>مساءً</small></div><div class="appointment-body"><strong>تسميع فردي مع الشيخ عبدالله</strong><small>سورة الملك • ٣٠ دقيقة</small><div class="appointment-actions"><button onclick="show('booking')">التفاصيل</button><button onclick="toast('سيظهر خيار الدخول قبل الموعد بعشر دقائق')">الدخول</button></div></div></div>
+          <div class="appointment"><div class="appointment-time"><small>الثلاثاء</small><b>٨:٠٠</b><small>مساءً</small></div><div class="appointment-body"><strong>حلقة أحكام النون الساكنة</strong><small>صوت مباشر • ٤٥ دقيقة</small><div class="appointment-actions"><button onclick="show('group-detail')">تفاصيل الحلقة</button></div></div></div>
+          <div class="appointment"><div class="appointment-time"><small>الخميس</small><b>٦:٣٠</b><small>مساءً</small></div><div class="appointment-body"><strong>حلقة مخارج الحروف</strong><small>صوت مباشر • ٤٥ دقيقة</small><div class="appointment-actions"><button onclick="selectGroup('مخارج الحروف','الشيخ محمد عبدالعليم','كل خميس','٦:٣٠ مساءً','٩','٢٠')">تفاصيل الحلقة</button></div></div></div>
+        </main>
+        <main id="booking" class="page hidden">
+          <div class="head"><button class="back" onclick="show('appointments')">›</button><h2>تفاصيل الموعد</h2></div>
+          <div class="teacher-hero"><div class="avatar teacher-photo">ع</div><h2>جلسة تسميع فردية</h2><p>مع الشيخ عبدالله أحمد • مجاني بالكامل</p><span class="status" style="display:inline-block">موعد مؤكد</span></div>
+          <div class="detail-grid"><div class="detail-box"><span>التاريخ</span><b>الاثنين ١٤ ديسمبر</b></div><div class="detail-box"><span>الوقت</span><b>٦:٣٠ مساءً</b></div><div class="detail-box"><span>المدة</span><b>٣٠ دقيقة</b></div><div class="detail-box"><span>الموضوع</span><b>سورة الملك ١–١٠</b></div></div>
+          <div class="notice" style="font-size:11px;line-height:1.8">سيظهر زر الدخول قبل الموعد بعشر دقائق. الجلسة الصوتية لا تسجل ولا يعاد بثها.</div>
+          <button class="send" onclick="toast('تم نسخ تفاصيل الموعد')">مشاركة تفاصيل الموعد</button>
+          <button class="button" style="width:100%;margin-top:9px;color:var(--danger);border-radius:15px;padding:13px" onclick="toast('تم فتح خيارات إلغاء الموعد')">إلغاء الموعد</button>
+        </main>
+        <main id="correction" class="page hidden">
+          <div class="head"><button class="back" onclick="show('recitations')">›</button><h2>مراجعة التسميع</h2></div>
+          <div class="teacher-hero" style="padding:15px"><span class="status reviewed">التقييم: جيد جدًا</span><h2 style="margin-top:10px">سورة الملك • الآيات ١–١٠</h2><p>المشرف: الشيخ عبدالله أحمد</p></div>
+          <article class="feedback-card"><span class="ayah-ref">الآية ٣</span><h3>إظهار تام للحاء</h3><p>أخرج الحاء من مخرجها مع إظهار الصفة دون ضغط زائد، ثم أنعِمها في موضعها.</p><div class="correction-player"><button class="play" onclick="toast('تشغيل التصحيح الصوتي')">▶</button><div class="mini-wave"><i style="height:13px"></i><i style="height:22px"></i><i style="height:8px"></i><i style="height:17px"></i><i style="height:12px"></i></div><small>٠:١٨</small></div></article>
+          <article class="feedback-card"><span class="ayah-ref">الآية ٨</span><h3>تحسين مدة المد</h3><p>مد الحركة فيه أربع حركات أوضح مع الحفاظ على سرعة التلاوة.</p><div class="correction-player"><button class="play" onclick="toast('تشغيل التصحيح الصوتي')">▶</button><div class="mini-wave"><i style="height:18px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:15px"></i></div><small>٠:٢٤</small></div></article>
+          <button class="send" onclick="show('record')">إعادة تسميع الجزء المحدد</button>
+        </main>
+        <main id="settings" class="page hidden">
+          <div class="head"><button class="back" onclick="show('profile')">›</button><h2>إعدادات الحساب</h2></div>
+          <div class="setting-row" onclick="toast('تعديل الاسم والهاتف بعد تحقق آمن')"><div class="avatar">م</div><div><strong>البيانات الشخصية</strong><small>محمد أحمد • +20 ••••••</small></div><span class="arrow">‹</span></div>
+          <div class="setting-row" onclick="toggleSetting(this)"><div class="avatar">🔔</div><div><strong>إشعارات التسميع والحلقات</strong><small>تنبيهات المواعيد والتصحيحات</small></div><div class="toggle on arrow"></div></div>
+          <div class="setting-row" onclick="toggleSetting(this)"><div class="avatar">◌</div><div><strong>تذكير القراءة اليومية</strong><small>كل يوم الساعة ٧:٠٠ مساءً</small></div><div class="toggle on arrow"></div></div>
+          <div class="setting-row" onclick="toast('إعدادات الخصوصية والأصوات')"><div class="avatar">♢</div><div><strong>الخصوصية والأمان</strong><small>البيانات والتسجيلات والأجهزة</small></div><span class="arrow">‹</span></div>
+          <div class="setting-row" onclick="show('help')"><div class="avatar">؟</div><div><strong>المساعدة</strong><small>الأسئلة الشائعة والدعم</small></div><span class="arrow">‹</span></div>
+          <button class="button danger" style="width:100%;margin-top:16px;padding:13px;border-radius:14px" onclick="logoutDemo()">تسجيل الخروج</button>
+        </main>
+        <main id="help" class="page hidden">
+          <div class="head"><button class="back" onclick="show('profile')">›</button><h2>المساعدة والدعم</h2></div>
+          <input class="search" placeholder="كيف يمكننا مساعدتك؟">
+          <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">هل جميع خدمات رِتل مجانية؟</button><p>نعم، رِتل منصة خيرية مجانية بالكامل ولا تتضمن اشتراكات أو رسوم أو عمولات.</p></div>
+          <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">ماذا يحدث إذا كان الشيخ غير متصل؟</button><p>يمكنك إرسال تسميعك وسيصله عند فتحه، ثم تتلقى إشعارًا عندما يبدأ المقرئ المراجعة.</p></div>
+          <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">هل تسجل جلسات المجموعات؟</button><p>لا. الجلسات الصوتية المباشرة لا تسجل ولا يحتفظ النظام بصوتها أو يعيد بثها.</p></div>
+          <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">هل يستطيع غير المقرئ سماع تسميعاتي؟</button><p>التسميع والتصحيح خاصان بالطالب والمقرئ المعني فقط، حتى داخل المجموعات.</p></div>
+          <button class="send" onclick="toast('سيتم فتح نموذج دعم آمن')">تواصل مع فريق الدعم</button>
+        </main>
+        <div id="toast" class="toast"></div>
+        <nav>
+          <button class="nav active" data-page="home" onclick="show('home')"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+          <button class="nav" data-page="quran" onclick="show('quran')"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-.5 9 2v14c-3-2.5-6-3-9-2zM21 5c-3-1-6-.5-9 2v14c3-2.5 6-3 9-2z"/></svg>المصحف</button>
+          <button class="nav mic-nav" data-page="record" onclick="show('record')" aria-label="تسميع جديد"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></button>
+          <button class="nav" data-page="teachers" onclick="show('teachers')"><svg viewBox="0 0 24 24"><path d="M4 4.5 12 2l8 2.5v9c0 4-3.5 6.6-8 8.5-4.5-1.9-8-4.5-8-8.5z"/><path d="m8 9 4 2.2L16 9M8 13l4 2.2 4-2.2"/></svg>المقرئون</button>
+          <button class="nav" data-page="groups" onclick="show('groups')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="10" r="2"/><circle cx="15.5" cy="10" r="2"/><path d="M4.8 17c1-2.2 2.4-3.2 3.7-3.2M19.2 17c-1-2.2-2.4-3.2-3.7-3.2M10 18h4"/></svg>الحلقات</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+  <script>
+    const surahs=[
+      ['الفاتحة',7,'مكية',1],['البقرة',286,'مدنية',2],['آل عمران',200,'مدنية',50],['النساء',176,'مدنية',77],['المائدة',120,'مدنية',106],['الأنعام',165,'مكية',128],['الأعراف',206,'مكية',151],['الأنفال',75,'مدنية',177],['التوبة',129,'مدنية',187],['يونس',109,'مكية',208],['هود',123,'مكية',221],['يوسف',111,'مكية',235],['الرعد',43,'مدنية',249],['إبراهيم',52,'مكية',255],['الحجر',99,'مكية',262],['النحل',128,'مكية',267],['الإسراء',111,'مكية',282],['الكهف',110,'مكية',293],['مريم',98,'مكية',305],['طه',135,'مكية',312],['الأنبياء',112,'مكية',322],['الحج',78,'مدنية',332],['المؤمنون',118,'مكية',342],['النور',64,'مدنية',350],['الفرقان',77,'مكية',359],['الشعراء',227,'مكية',367],['النمل',93,'مكية',377],['القصص',88,'مكية',385],['العنكبوت',69,'مكية',396],['الروم',60,'مكية',404],['لقمان',34,'مكية',411],['السجدة',30,'مكية',415],['الأحزاب',73,'مدنية',418],['سبأ',54,'مكية',428],['فاطر',45,'مكية',434],['يس',83,'مكية',440],['الصافات',182,'مكية',446],['ص',88,'مكية',453],['الزمر',75,'مكية',458],['غافر',85,'مكية',467],['فصلت',54,'مكية',477],['الشورى',53,'مكية',483],['الزخرف',89,'مكية',489],['الدخان',59,'مكية',496],['الجاثية',37,'مكية',499],['الأحقاف',35,'مكية',502],['محمد',38,'مدنية',507],['الفتح',29,'مدنية',511],['الحجرات',18,'مدنية',515],['ق',45,'مكية',518],['الذاريات',60,'مكية',520],['الطور',49,'مكية',523],['النجم',62,'مكية',526],['القمر',55,'مكية',528],['الرحمن',78,'مدنية',531],['الواقعة',96,'مكية',534],['الحديد',29,'مدنية',537],['المجادلة',22,'مدنية',542],['الحشر',24,'مدنية',545],['الممتحنة',13,'مدنية',549],['الصف',14,'مدنية',551],['الجمعة',11,'مدنية',553],['المنافقون',11,'مدنية',554],['التغابن',18,'مدنية',556],['الطلاق',12,'مدنية',558],['التحريم',12,'مدنية',560],['الملك',30,'مكية',562],['القلم',52,'مكية',564],['الحاقة',52,'مكية',566],['المعارج',44,'مكية',568],['نوح',28,'مكية',570],['الجن',28,'مكية',572],['المزمل',20,'مكية',574],['المدثر',56,'مكية',575],['القيامة',40,'مكية',577],['الإنسان',31,'مدنية',578],['المرسلات',50,'مكية',580],['النبأ',40,'مكية',582],['النازعات',46,'مكية',583],['عبس',42,'مكية',585],['التكوير',29,'مكية',586],['الانفطار',19,'مكية',587],['المطففين',36,'مكية',587],['الانشقاق',25,'مكية',589],['البروج',22,'مكية',590],['الطارق',17,'مكية',591],['الأعلى',19,'مكية',591],['الغاشية',26,'مكية',592],['الفجر',30,'مكية',593],['البلد',20,'مكية',594],['الشمس',15,'مكية',595],['الليل',21,'مكية',595],['الضحى',11,'مكية',596],['الشرح',8,'مكية',596],['التين',8,'مكية',597],['العلق',19,'مكية',597],['القدر',5,'مكية',598],['البينة',8,'مدنية',598],['الزلزلة',8,'مدنية',599],['العاديات',11,'مكية',599],['القارعة',11,'مكية',600],['التكاثر',8,'مكية',600],['العصر',3,'مكية',601],['الهمزة',9,'مكية',601],['الفيل',5,'مكية',601],['قريش',4,'مكية',602],['الماعون',7,'مكية',602],['الكوثر',3,'مكية',602],['الكافرون',6,'مكية',603],['النصر',3,'مدنية',603],['المسد',5,'مكية',603],['الإخلاص',4,'مكية',604],['الفلق',5,'مكية',604],['الناس',6,'مكية',604]
+    ];
+    const demoAyahs={
+      1:['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','الرَّحْمَٰنِ الرَّحِيمِ','مَالِكِ يَوْمِ الدِّينِ','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ'],
+      36:['يس','وَالْقُرْآنِ الْحَكِيمِ','إِنَّكَ لَمِنَ الْمُرْسَلِينَ','عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ'],
+      67:['تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ','الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ الْعَزِيزُ الْغَفُورُ']
+    };
+    let timer, seconds=0, recording=false, savedSurah=67, currentSurah=67, currentAyah=1, quranFont=22, selectionMode=false, selectedAyahs=new Set(), quranAyahs=[], quranPageRows=[], currentPage=562, pageMode=false, authMode='login', audioPlaying=false;
+    const quranCache=new Map();
+    function renderSurahs(){
+      const query=document.getElementById('surahSearch')?.value.trim()??'';
+      const rows=surahs.map((s,i)=>({s,i:i+1})).filter(({s,i})=>!query||s[0].includes(query)||String(i)===query);
+      document.getElementById('surahList').innerHTML=rows.map(({s,i})=>`<article class="surah-row" onclick="openQuranReader(${i})"><span class="surah-number">${i}</span><div><strong>سورة ${s[0]}</strong><small>${s[2]} • ${s[1]} آية • الصفحة ${s[3]}</small></div><span class="surah-arrow">‹</span></article>`).join('');
+    }
+    function submitPrototypeRecitation(){
+      if(recording){toast('أوقف التسجيل أولًا ثم راجع الصوت');return;}
+      toast('تم إرسال التسميع إلى المقرئ بنجاح');
+      setTimeout(()=>show('recitations'),700);
+    }
+    async function openQuranReader(number=67){
+      currentSurah=number;currentAyah=1;selectedAyahs.clear();pageMode=false;quranPageRows=[];
+      show('quran-reader');
+      document.getElementById('ayahsContainer').innerHTML='<div class="reader-loading">جارٍ تحميل النص العثماني المعتمد…</div>';
+      try{
+        if(!quranCache.has(number)){
+          const response=await fetch(`https://quran-json.risanb.com/text/uthmani/chapters/${number}.json`);
+          if(!response.ok)throw new Error('تعذر تحميل السورة');
+          const payload=await response.json();
+          quranCache.set(number,payload.verses.map(verse=>verse.text));
+        }
+        quranAyahs=quranCache.get(number);
+        renderReader();
+      }catch(error){
+        document.getElementById('ayahsContainer').innerHTML='<div class="reader-loading">تعذر الاتصال بمصدر المصحف. تحقق من الشبكة ثم أعد فتح السورة.</div>';
+      }
+    }
+    function renderReader(){
+      const s=surahs[currentSurah-1];
+      document.getElementById('readerSurahName').textContent=pageMode?`صفحة ${toArabicNumber(currentPage)}`:`سورة ${s[0]}`;
+      document.getElementById('readerMeta').textContent=pageMode?`الآية ${toArabicNumber(currentAyah)} من ${toArabicNumber(quranAyahs.length)} • صفحة ${toArabicNumber(currentPage)}`:`الآية ${currentAyah} • صفحة ${s[3]+Math.floor((currentAyah-1)/15)}`;
+      document.getElementById('pageNumber').value=currentPage;
+      const ayahs=quranAyahs.length?quranAyahs:[...Array(s[1])].map(()=> 'جارٍ تحميل الآية…');
+      document.getElementById('ayahsContainer').innerHTML=ayahs.map((text,i)=>`<span class="selectable-ayah ${selectedAyahs.has(i+1)?'selected':''}" onclick="selectAyah(${i+1})">${text} <span class="ayah">${toArabicNumber(i+1)}</span></span>`).join(' ');
+      document.getElementById('quranText').style.fontSize=quranFont+'px';
+    }
+    function selectAyah(number){if(selectionMode){selectedAyahs.has(number)?selectedAyahs.delete(number):selectedAyahs.add(number);currentAyah=number;renderReader();}else{currentAyah=number;renderReader();}}
+    function toggleAyahSelection(){selectionMode=!selectionMode;toast(selectionMode?'اضغط الآيات التي تريد تسميعها':'تم إيقاف تحديد الآيات');}
+    function nextAyah(){const max=quranAyahs.length||surahs[currentSurah-1][1];if(currentAyah<max){currentAyah++;renderReader();}else if(pageMode&&currentPage<604){openMushafPage(currentPage+1);}}
+    function prevAyah(){if(currentAyah>1)currentAyah--;renderReader();}
+    function changeFont(delta){quranFont=Math.min(30,Math.max(18,quranFont+delta));renderReader();}
+    function saveQuranPosition(){savedSurah=currentSurah;toast(`تم حفظ موضعك: سورة ${surahs[currentSurah-1][0]}، الآية ${currentAyah}`);}
+    async function togglePlayback(){
+      const audio=document.getElementById('quranAudio');
+      const button=document.getElementById('playQuran');
+      if(audioPlaying){audio.pause();audioPlaying=false;button.textContent='▶ استماع';document.getElementById('audioIndicator').textContent='تم إيقاف التلاوة';return;}
+      await playCurrentAyah();
+    }
+    async function playCurrentAyah(){
+      const audio=document.getElementById('quranAudio');
+      const reciter=document.getElementById('reciterSelect').value;
+      const row=pageMode?quranPageRows[currentAyah-1]:null;
+      const verse=String(row?.numberInSurah??currentAyah).padStart(3,'0');
+      const surah=String(row?.surah?.number??currentSurah).padStart(3,'0');
+      audio.src=`https://everyayah.com/data/${reciter}/${surah}${verse}.mp3`;
+      try{
+        await audio.play();
+        audioPlaying=true;
+        document.getElementById('playQuran').textContent='Ⅱ إيقاف';
+        document.getElementById('audioIndicator').textContent=`التلاوة: ${document.getElementById('reciterSelect').selectedOptions[0].text} • آية ${toArabicNumber(currentAyah)}`;
+      }catch(_){toast('تعذر تشغيل الصوت. تأكد من الشبكة واضغط مرة أخرى');audioPlaying=false;}
+    }
+    document.addEventListener('DOMContentLoaded',()=>{
+      const audio=document.getElementById('quranAudio');
+      audio.addEventListener('ended',async()=>{audioPlaying=false;if(currentAyah<quranAyahs.length){currentAyah++;renderReader();await playCurrentAyah();}else{document.getElementById('playQuran').textContent='▶ استماع';document.getElementById('audioIndicator').textContent='اكتملت تلاوة السورة';}});
+      document.getElementById('reciterSelect').addEventListener('change',()=>{if(audioPlaying){audio.pause();audioPlaying=false;playCurrentAyah();}});
+      const session=localStorage.getItem('retel.session');
+      if(session){const user=JSON.parse(session);setGreeting(user.name);show('home');}else{show('auth');}
+    });
+    function sendSelectedToRecitation(){
+      const indexes=selectedAyahs.size?[...selectedAyahs].sort((a,b)=>a-b):[currentAyah];
+      const row=pageMode?quranPageRows[indexes[0]-1]:null;
+      const surahNumber=row?.surah?.number??currentSurah;
+      const firstAyah=row?.numberInSurah??indexes[0];
+      document.querySelector('#record .field strong').textContent=`سورة ${surahs[surahNumber-1][0]}`;
+      show('record');
+      toast(`تم نقل الآية ${firstAyah} إلى التسميع`);
+    }
+    function selectGroup(title,teacher,day,time,members,capacity){document.getElementById('groupDetailTitle').textContent=title;document.getElementById('groupTeacher').textContent=teacher+' • معتمد';document.getElementById('groupDay').textContent=day;document.getElementById('groupTime').textContent=time;document.getElementById('groupMemberCount').textContent=members;document.getElementById('groupCapacity').textContent=capacity;show('group-detail');}
+    function joinGroup(){const b=document.getElementById('joinGroupButton');b.textContent='أصبحت عضوًا ✓';b.disabled=true;b.style.opacity='.72';toast('تم الانضمام للحلقة، أضيف الموعد إلى مواعيدك');}
+    function toggleSetting(row){const toggle=row.querySelector('.toggle');toggle.classList.toggle('on');toast(toggle.classList.contains('on')?'تم تفعيل الإعداد':'تم إيقاف الإعداد');}
+    function toArabicNumber(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+    function show(id){
+      document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      const activePage=['recitations','appointments','booking','correction','settings','help'].includes(id)?'profile':id;
+      document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===activePage));
+      document.querySelector('nav').style.display=id==='auth'?'none':'flex';
+      if(id==='quran') renderSurahs();
+    }
+    function setAuthMode(mode){
+      authMode=mode;
+      document.getElementById('loginTab').classList.toggle('active',mode==='login');
+      document.getElementById('registerTab').classList.toggle('active',mode==='register');
+      document.getElementById('authName').parentElement.style.display=mode==='register'?'block':'none';
+      document.getElementById('authSubmit').textContent=mode==='register'?'إنشاء حساب ودخول':'دخول إلى رِتل';
+      document.getElementById('authError').textContent='';
+      document.getElementById('authPassword').autocomplete=mode==='register'?'new-password':'current-password';
+    }
+    async function passwordHash(phone,password){
+      const bytes=new TextEncoder().encode(`${phone}:${password}`);
+      const digest=await crypto.subtle.digest('SHA-256',bytes);
+      return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+    }
+    async function submitAuth(){
+      const phone=document.getElementById('authPhone').value.trim();
+      const password=document.getElementById('authPassword').value;
+      const name=document.getElementById('authName').value.trim();
+      const error=document.getElementById('authError');
+      if(!/^\+\d{8,15}$/.test(phone)){error.textContent='استخدم رقمًا دوليًا يبدأ بعلامة +';return;}
+      if(password.length<8){error.textContent='كلمة المرور يجب ألا تقل عن 8 أحرف';return;}
+      const accounts=JSON.parse(localStorage.getItem('retel.accounts')||'{}');
+      const digest=await passwordHash(phone,password);
+      if(authMode==='register'){
+        if(accounts[phone]){error.textContent='الحساب موجود بالفعل. افتح تبويب تسجيل الدخول';return;}
+        if(name.length<2){error.textContent='أدخل الاسم كاملًا';return;}
+        accounts[phone]={name,passwordHash:digest,createdAt:new Date().toISOString()};
+        localStorage.setItem('retel.accounts',JSON.stringify(accounts));
+      }else if(!accounts[phone]||accounts[phone].passwordHash!==digest){
+        error.textContent='رقم الهاتف أو كلمة المرور غير صحيحة';
+        return;
+      }
+      const user=accounts[phone];
+      localStorage.setItem('retel.session',JSON.stringify({phone,name:user.name}));
+      setGreeting(user.name);
+      show('home');
+      toast('مرحبًا بك في رِتل');
+    }
+    function logoutDemo(){
+      localStorage.removeItem('retel.session');
+      show('auth');
+    }
+    function enterAsGuest(){
+      const guest={phone:'guest',name:'ضيف رِتل'};
+      localStorage.setItem('retel.session',JSON.stringify(guest));
+      setGreeting('ضيف رِتل');
+      show('home');
+      toast('مرحبًا بك. يمكنك الاستكشاف دون إنشاء حساب');
+    }
+    async function openMushafPage(number){
+      currentPage=Math.min(604,Math.max(1,Number(number)||1));
+      pageMode=true;currentAyah=1;selectedAyahs.clear();
+      show('quran-reader');
+      document.getElementById('quranText').classList.add('page-turning');
+      document.getElementById('ayahsContainer').innerHTML='<div class="reader-loading">جارٍ قلب صفحة المصحف…</div>';
+      try{
+        const response=await fetch(`https://api.alquran.cloud/v1/page/${currentPage}/quran-uthmani`);
+        if(!response.ok)throw new Error('تعذر تحميل الصفحة');
+        const payload=await response.json();
+        quranPageRows=payload.data.ayahs;
+        quranAyahs=quranPageRows.map(row=>row.text);
+        currentSurah=quranPageRows[0].surah.number;
+        renderReader();
+      }catch(_){
+        document.getElementById('ayahsContainer').innerHTML='<div class="reader-loading">تعذر تحميل الصفحة. أعد المحاولة عند توفر الشبكة.</div>';
+      }finally{
+        document.getElementById('quranText').classList.remove('page-turning');
+      }
+    }
+    function turnPage(delta){
+      openMushafPage(currentPage+delta);
+    }
+    function toggleRecord(el){
+      recording=!recording;
+      el.closest('.record-card').classList.toggle('live',recording);
+      if(recording){
+        seconds=0;el.textContent='■';el.style.background='#a33a3a';
+        timer=setInterval(()=>{seconds++;document.getElementById('recordText').textContent=`جارٍ التسجيل ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;document.getElementById('wave').textContent=Array.from({length:8},()=>['▁','▃','▆','▂'][Math.floor(Math.random()*4)]).join(' ')},600);
+      }else{
+        clearInterval(timer);el.textContent='▶';el.style.background='#0d7054';document.getElementById('recordText').textContent='تم التسجيل — يمكنك المعاينة';
+      }
+    }
+    function toast(text){
+      const t=document.getElementById('toast');t.textContent=text;t.style.display='block';clearTimeout(t._timer);t._timer=setTimeout(()=>t.style.display='none',2600);
+    }
+    function setGreeting(name){
+      const title=document.querySelector('.greet h2');
+      title.textContent='السلام عليكم، ';
+      const span=document.createElement('span');span.textContent=name;title.append(span);
+    }
+    function initHome(){
+      try{document.getElementById('hijriDate').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long'}).format(new Date());}catch(_){}
+      const labels=['س','ح','ن','ث','ر','خ','ج'],today=(new Date().getDay()+1)%7;
+      document.getElementById('weekDots').innerHTML=labels.map((l,i)=>`<span class="${i===today?'today':i<today&&i!==2?'done':''}">${i<today&&i!==2?'✓':l}</span>`).join('');
+    }
+    let dailyAudio;
+    function playDailyAyah(){
+      const card=document.getElementById('noorCard'),button=document.getElementById('dailyPlay');
+      if(!dailyAudio){
+        dailyAudio=new Audio('https://everyayah.com/data/Alafasy_128kbps/002152.mp3');
+        dailyAudio.addEventListener('ended',()=>{card.classList.remove('playing');button.textContent='▶ استمع';});
+      }
+      if(!dailyAudio.paused){dailyAudio.pause();card.classList.remove('playing');button.textContent='▶ استمع';return;}
+      dailyAudio.play().then(()=>{card.classList.add('playing');button.textContent='❚❚ إيقاف';}).catch(()=>toast('تعذر تشغيل الصوت. تأكد من الشبكة'));
+    }
+    setAuthMode('login');
+    renderSurahs();
+    initHome();
+  </script>
+</body>
+</html>

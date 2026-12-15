@@ -12,7 +12,7 @@ await copyFile(
   resolve(output, 'assets', 'retel-logo.jpg')
 );
 
-const pages = ['index.html', 'portal.html', 'teacher-dashboard.html', 'admin-dashboard.html'];
+const pages = ['index.html', 'v2.html', 'portal.html', 'teacher-dashboard.html', 'admin-dashboard.html'];
 for (const page of pages) {
   const path = resolve(output, page);
   const source = await readFile(path, 'utf8');
@@ -36,6 +36,11 @@ for (const dashboard of ['teacher-dashboard.html', 'admin-dashboard.html']) {
     )
   );
 }
+const proposalPath = resolve(output, 'v2.html');
+await writeFile(
+  proposalPath,
+  (await readFile(proposalPath, 'utf8')).replaceAll('href="index.html"', 'href="student.html"')
+);
 const portal = (await readFile(resolve(output, 'portal.html'), 'utf8'))
   .replaceAll('href="index.html"', 'href="student.html"');
 await writeFile(studentPath, portal);
