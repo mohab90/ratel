@@ -12,7 +12,7 @@ await copyFile(
   resolve(output, 'assets', 'retel-logo.jpg')
 );
 
-const pages = ['index.html', 'portal.html', 'teacher-dashboard.html', 'admin-dashboard.html', 'alternative.html'];
+const pages = ['index.html', 'portal.html', 'teacher-dashboard.html', 'admin-dashboard.html'];
 for (const page of pages) {
   const path = resolve(output, page);
   const source = await readFile(path, 'utf8');
