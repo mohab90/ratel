@@ -1,0 +1,30 @@
+{
+  "name": "retel",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@retel/api",
+    "dev:admin": "npm run dev --workspace=@retel/admin",
+    "dev:web": "npm run dev --workspace=@retel/web",
+    "setup:dev": "node scripts/setup-dev.mjs",
+    "bootstrap:local": "npm run setup:dev && docker compose up -d && npm install && npm run db:generate && npm run db:migrate && npm run db:seed",
+    "bootstrap:codespaces": "npm run setup:dev && docker compose up -d && npm ci && npm run db:generate && npm run db:migrate && npm run db:seed",
+    "demo:build": "node scripts/build-demo-site.mjs",
+    "start:local": "node scripts/start-local.mjs",
+    "smoke": "node scripts/smoke-check.mjs",
+    "seed:demo": "npm run db:seed --workspace=@retel/api",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:generate": "npm run db:generate --workspace=@retel/api",
+    "db:migrate": "npm run db:migrate --workspace=@retel/api"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+

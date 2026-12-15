@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+.dart_tool
+build
+.env
+*.log
+coverage
+playwright-report
+test-results
+.demo-site
+*.tsbuildinfo
+.idea
+.vscode
+

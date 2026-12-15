@@ -1,0 +1,400 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Section {
+  MEN
+  WOMEN
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  REVIEWER
+  ADMIN
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum RecitationStatus {
+  DRAFT
+  UPLOADING
+  PENDING
+  OPENED
+  IN_REVIEW
+  REVIEWED
+  NEEDS_RESUBMISSION
+  CANCELLED
+}
+
+enum ServiceType {
+  TASMEE
+  INDIVIDUAL_TAJWEED
+}
+
+enum SlotStatus {
+  OPEN
+  BOOKED
+  CANCELLED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id              String              @id @default(cuid())
+  phone           String              @unique
+  name            String?
+  section         Section
+  isAdult         Boolean             @default(false)
+  roles           Role[]
+  accountStatus   String              @default("ACTIVE")
+  tokenVersion    Int                 @default(0)
+  sectionLockedAt DateTime?
+  lastSeenAt      DateTime?
+  timeZone        String              @default("Africa/Cairo")
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  otpChallenges   OtpChallenge[]
+  studentProfile  StudentProfile?
+  teacherProfile  TeacherProfile?
+  adminActions    AuditLog[]          @relation("AuditActor")
+  applications    TeacherApplication[] @relation("Applicant")
+  reviews         RecitationFeedback[]
+  notifications   Notification[]
+  memberships     GroupMember[]
+  sentMessages    Message[]           @relation("SentMessages")
+  receivedMessages Message[]          @relation("ReceivedMessages")
+  quranPositions  QuranPosition[]
+  deviceTokens    DeviceToken[]
+  immediateStudentRequests ImmediateRecitationRequest[] @relation("ImmediateStudent")
+  immediateTeacherRequests ImmediateRecitationRequest[] @relation("ImmediateTeacher")
+  bookingsAsStudent Booking[]          @relation("StudentBookings")
+  bookingsAsTeacher Booking[]          @relation("TeacherBookings")
+  recitationsAsStudent Recitation[]     @relation("StudentRecitations")
+  recitationsAsTeacher Recitation[]     @relation("TeacherRecitations")
+}
+
+model OtpChallenge {
+  id          String    @id @default(cuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone       String
+  codeHash    String
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  attempts    Int       @default(0)
+  createdAt   DateTime  @default(now())
+  @@index([phone, createdAt])
+}
+
+model StudentProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyGoalMinutes   Int      @default(15)
+  lastMemorizedSurah Int?
+  lastMemorizedAyah  Int?
+}
+
+model TeacherProfile {
+  id                      String               @id @default(cuid())
+  userId                  String               @unique
+  user                    User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName             String
+  bio                     String?
+  yearsOfExperience       Int?
+  narrations              String[]
+  acceptsTasmee           Boolean              @default(false)
+  acceptsTajweed          Boolean              @default(false)
+  approvalStatus          ApplicationStatus    @default(DRAFT)
+  availabilityStatus      String               @default("UNAVAILABLE")
+  acceptsAsyncRecitations Boolean              @default(true)
+  approvalExpiresAt       DateTime?
+  createdAt               DateTime             @default(now())
+  applications            TeacherApplication[]
+  schedules               TeacherSchedule[]
+  groups                  TajweedGroup[]
+}
+
+model TeacherApplication {
+  id              String            @id @default(cuid())
+  teacherId       String
+  teacher         TeacherProfile    @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  applicantUserId String
+  applicant       User              @relation("Applicant", fields: [applicantUserId], references: [id])
+  status          ApplicationStatus @default(DRAFT)
+  submittedAt     DateTime?
+  reviewerId      String?
+  decisionAt      DateTime?
+  decisionReason  String?
+  revision        Int               @default(1)
+  documents       TeacherCredential[]
+  samples         ApplicationAudioSample[]
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model TeacherCredential {
+  id             String             @id @default(cuid())
+  applicationId  String
+  application    TeacherApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  credentialType String
+  issuer         String?
+  storageKey     String
+  verified       Boolean            @default(false)
+  createdAt      DateTime           @default(now())
+}
+
+model ApplicationAudioSample {
+  id            String             @id @default(cuid())
+  applicationId String
+  application   TeacherApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  sampleType    String
+  storageKey    String
+  duration      Int?
+  createdAt     DateTime           @default(now())
+}
+
+model TeacherSchedule {
+  id          String       @id @default(cuid())
+  teacherId   String
+  teacher     TeacherProfile @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  serviceType ServiceType
+  startsAt    DateTime
+  endsAt      DateTime
+  status      SlotStatus   @default(OPEN)
+  version     Int          @default(0)
+  bookings    Booking[]
+  @@index([teacherId, startsAt, status])
+}
+
+model Booking {
+  id                 String          @id @default(cuid())
+  studentId          String
+  student            User            @relation("StudentBookings", fields: [studentId], references: [id])
+  teacherId          String
+  teacher            User            @relation("TeacherBookings", fields: [teacherId], references: [id])
+  slotId             String          @unique
+  slot               TeacherSchedule @relation(fields: [slotId], references: [id])
+  serviceType        ServiceType
+  section            Section
+  status             BookingStatus   @default(CONFIRMED)
+  cancellationReason String?
+  createdAt          DateTime        @default(now())
+  audioSession       AudioSession?
+  @@index([studentId, createdAt])
+}
+
+model AudioSession {
+  id            String   @id @default(cuid())
+  bookingId     String   @unique
+  booking       Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  providerRoomId String
+  startedAt     DateTime?
+  endedAt       DateTime?
+  status        String   @default("CREATED")
+}
+
+model Recitation {
+  id             String             @id @default(cuid())
+  studentId      String
+  student        User               @relation("StudentRecitations", fields: [studentId], references: [id])
+  teacherId      String
+  teacher        User               @relation("TeacherRecitations", fields: [teacherId], references: [id])
+  section        Section
+  surahFrom      Int
+  surahTo        Int
+  ayahFrom       Int
+  ayahTo         Int
+  storageKey     String
+  duration       Int?
+  mimeType       String
+  status         RecitationStatus   @default(PENDING)
+  submittedAt    DateTime           @default(now())
+  openedAt       DateTime?
+  reviewedAt     DateTime?
+  feedback       RecitationFeedback[]
+  @@index([teacherId, status, submittedAt])
+  @@index([studentId, submittedAt])
+}
+
+model RecitationFeedback {
+  id           String     @id @default(cuid())
+  recitationId String
+  recitation   Recitation @relation(fields: [recitationId], references: [id], onDelete: Cascade)
+  teacherId    String
+  teacher      User       @relation(fields: [teacherId], references: [id])
+  ayahSurah    Int
+  ayahNumber   Int
+  startMs      Int?
+  endMs        Int?
+  note         String?
+  audioKey     String?
+  verdict      String
+  createdAt    DateTime   @default(now())
+}
+
+model TajweedGroup {
+  id             String        @id @default(cuid())
+  teacherId      String
+  teacher        TeacherProfile @relation(fields: [teacherId], references: [id])
+  section        Section
+  title          String
+  level          String
+  topic          String?
+  capacity       Int
+  weekday        Int
+  startsAtLocal  String
+  durationMinutes Int
+  timeZone       String
+  startsOn       DateTime
+  endsOn         DateTime?
+  status         String        @default("OPEN")
+  createdAt      DateTime      @default(now())
+  members        GroupMember[]
+  sessions       GroupSession[]
+}
+
+model GroupMember {
+  id        String       @id @default(cuid())
+  groupId   String
+  group     TajweedGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User         @relation(fields: [studentId], references: [id])
+  status    String       @default("ACTIVE")
+  joinedAt  DateTime     @default(now())
+  @@unique([groupId, studentId])
+}
+
+model GroupSession {
+  id       String       @id @default(cuid())
+  groupId  String
+  group    TajweedGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  startsAt DateTime
+  endsAt   DateTime
+  status   String       @default("SCHEDULED")
+  @@unique([groupId, startsAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+model Conversation {
+  id           String    @id @default(cuid())
+  studentId    String
+  teacherId    String
+  section      Section
+  recitationId String?
+  bookingId    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  messages     Message[]
+  @@unique([studentId, teacherId])
+  @@index([studentId, updatedAt])
+  @@index([teacherId, updatedAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation("SentMessages", fields: [senderId], references: [id])
+  recipientId    String
+  recipient      User         @relation("ReceivedMessages", fields: [recipientId], references: [id])
+  body           String?
+  audioKey       String?
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+  @@index([conversationId, createdAt])
+  @@index([recipientId, readAt])
+}
+
+model QuranPosition {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  surahNumber Int
+  ayahNumber  Int
+  pageNumber  Int
+  updatedAt   DateTime @updatedAt
+  @@unique([userId])
+}
+
+model DeviceToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  platform  String
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model ImmediateRecitationRequest {
+  id          String    @id @default(cuid())
+  studentId   String
+  student     User      @relation("ImmediateStudent", fields: [studentId], references: [id])
+  teacherId   String
+  teacher     User      @relation("ImmediateTeacher", fields: [teacherId], references: [id])
+  section     Section
+  surahNumber Int
+  ayahFrom    Int
+  ayahTo      Int
+  status      String    @default("PENDING")
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  completedAt DateTime?
+  providerRoomId String?
+  createdAt   DateTime  @default(now())
+  @@index([teacherId, status, createdAt])
+  @@index([studentId, createdAt])
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String
+  targetType String
+  targetId   String
+  reason     String
+  status     String   @default("OPEN")
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id])
+  action     String
+  targetType String
+  targetId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  @@index([targetType, targetId])
+}
+

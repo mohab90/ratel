@@ -1,0 +1,15 @@
+import { IsIn, IsString, MaxLength, MinLength } from 'class-validator';
+
+export class CreateReportDto {
+  @IsIn(['USER', 'MESSAGE', 'RECITATION', 'GROUP', 'SESSION'])
+  targetType!: string;
+
+  @IsString()
+  targetId!: string;
+
+  @IsString()
+  @MinLength(5)
+  @MaxLength(2000)
+  reason!: string;
+}
+
